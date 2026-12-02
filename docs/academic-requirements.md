@@ -28,7 +28,7 @@ Detalhes em [`iot.md`](iot.md) e [`../firmware/README.md`](../firmware/README.md
 
 ## Demonstração física complementar da ExpoTech
 
-Além do IoT virtual integrado, existe uma caixa com ESP32 real, dois potenciômetros, OLED, LEDs e buzzer: **coração como órgão fixo**, temperatura e impacto simulados, alarme combinacional local. **Não há comunicação entre esta montagem e o dashboard**. A compilação e os testes físicos finais do firmware são uma verificação separada, não parte da baseline CI #152. Consulte [`../firmware-real/README.md`](../firmware-real/README.md).
+Além do IoT virtual integrado, a ExpoTech contou com uma caixa com ESP32 real, dois potenciômetros, OLED, LEDs e buzzer, integrada **ao navegador por Bluetooth BLE**. Permite escolher **seis órgãos** no dashboard e atualizar a faixa acadêmica no OLED. Os potenciômetros simulam temperatura e impacto e os atuadores seguem a regra digital local. **O BLE não envia telemetria à API ou ao MySQL; o percurso é simulado pelo motor logístico.** A caixa foi demonstrada na apresentação premiada e não faz parte da baseline histórica CI #152. Consulte [`../bluetooth-test/README.md`](../bluetooth-test/README.md).
 
 ## Cloud validada
 
@@ -38,7 +38,7 @@ O GitHub Actions permanece responsável pela CI. No modo atual `On Commit`, CI e
 
 ## QA final
 
-A baseline funcional final está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. A suíte Node descobriu **110 testes**, com **109 aprovados**, **0 falhas** e **1 integração condicional ignorada** durante `npm test`. O Playwright aprovou **5/5 fluxos E2E**; a integração MySQL dedicada e o build Docker também foram aprovados.
+A baseline funcional **histórica de setembro de 2026** está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. A suíte Node descobriu **110 testes**, com **109 aprovados**, **0 falhas** e **1 integração condicional ignorada** durante `npm test`. O Playwright aprovou **5/5 fluxos E2E**; a integração MySQL dedicada e o build Docker também foram aprovados.
 
 Cobertura c8 da baseline: **88,28% linhas/instruções**, **79,08% branches** e **93,71% funções**.
 
