@@ -1,6 +1,6 @@
 # Arquitetura da LifeBox
 
-Esta documentação descreve a implementação atual: dashboard público, backend Node.js/Express no Render, Aiven for MySQL, simulador DEMO, ESP32 virtual/Wokwi em modo IOT, reotimização e CI/CD. A caixa física da ExpoTech é **uma demonstração local offline**, sem comunicação com a API.
+Esta documentação descreve a implementação atual: dashboard público, backend Node.js/Express no Render, Aiven MySQL, simulador DEMO, ESP32 virtual/Wokwi em modo IOT e a **caixa física conectada localmente ao navegador por BLE**. O ESP32 físico não envia suas leituras ao backend; o mapa físico é uma simulação de execução logística.
 
 ## C4 Level 1 — System Context
 
@@ -49,7 +49,7 @@ flowchart LR
 | GitHub Actions        | Integração contínua e validações automatizadas.                                  |
 | Render Auto Deploy    | Entrega contínua da branch `main` no serviço público.                            |
 
-**Demonstração física separada:** ESP32 com potenciômetros, OLED, LEDs e buzzer, sem rede. Esta caixa não é um container da arquitetura online e não recebe `digitalSignal`.
+**Canal físico local:** ESP32 com potenciômetros, OLED, LEDs e buzzer usa **Web Bluetooth BLE** para trocar leituras e comandos com o dashboard, **sem Wi-Fi e sem dados BLE enviados ao banco**. Os atuadores são decididos pelo firmware local, sem receber o `digitalSignal` da API. A reotimização pausa apenas o mapa e preserva a contagem de isquemia.
 
 ## Componentes do backend
 
@@ -156,7 +156,22 @@ Contrato implícito: `plan({ origin, destination, locationProvider, conditions }
 - `execution plan` e `recommendationId` ativos ficam em memória do processo e podem ser perdidos em reinício; dados persistidos no MySQL permanecem no Aiven;
 - o plano gratuito do Render pode sofrer cold start após inatividade;
 - o Auto Deploy está em `On Commit`: CI e CD partem do mesmo push, mas o deploy não espera obrigatoriamente a conclusão da CI;
-- o protótipo IoT é virtual no Wokwi, não hardware médico físico ou certificado;
+- a telemetria persistida em nuvem vem do ESP32 **virtual no Wokwi**; a caixa física BLE é uma demonstração local, não um dispositivo médico certificado;
 - rotas, custos, tempos, risco e disponibilidade são acadêmicos/simulados;
 - o serviço é uma demonstração acadêmica pública sem autenticação completa e não deve receber dados clínicos, pessoais ou operacionais sensíveis;
 - restrição de rede do banco, usuário de menor privilégio, rotação de credenciais, backup avançado e observabilidade são melhorias de hardening futuras.
+
+
+## Camada BLE local (caixa física)
+
+```text
+ESP32 físico (temperatura e impacto simulados)
+  ⇅ BLE (notificações de leitura + comandos START/PAUSE/órgão)
+Navegador compatível / Dashboard
+  └── Comandos da rota → API / motor de Pesquisa Operacional
+      ↳ mapa e isquemia simulados no backend, sem GPS físico
+```
+
+O estado **ativo/pausado** é confirmado pelo ESP32 via BLE; o painel usa essa confirmação para sincronizar os comandos logísticos da API. Os valores de **umidade, bateria e sinal** exibidos no modo físico são sintéticos e identificados como simulados. Os dados BLE não entram no MySQL. A integração virtual com o Wokwi, por outro lado, usa HTTP(S) e vínculo de execução no backend.
+
+Consulte [hardware](hardware.md), [manual BLE](../bluetooth-test/README.md) e [guia da apresentação](demo-guide.md).
