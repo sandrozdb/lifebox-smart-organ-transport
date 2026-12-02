@@ -87,7 +87,7 @@ Mais detalhes em [`database.md`](database.md) e [`iot.md`](iot.md).
 
 ## CI/CD validado
 
-A baseline funcional final está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. O workflow aprovou check, lint, formatação, **110 testes / 109 pass / 1 skip / 0 falhas**, cobertura, **5/5 E2E**, integração MySQL dedicada e build Docker.
+Uma baseline funcional **histórica** está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. O workflow aprovou check, lint, formatação, **110 testes / 109 pass / 1 skip / 0 falhas**, cobertura, **5/5 E2E**, integração MySQL dedicada e build Docker.
 
 O Render permanece configurado com Auto Deploy `On Commit`. CI e deploy são disparados pelo mesmo push; o deploy não aguarda obrigatoriamente a CI terminar. Essa limitação está documentada em [`ci-cd.md`](ci-cd.md).
 
@@ -105,3 +105,8 @@ O pacote final está concluído em [`evidencias/cloud`](evidencias/cloud/README.
 - gate explícito de CI antes do deploy.
 
 Esses itens são hardening para um cenário além da demonstração acadêmica e não impedem a conclusão da etapa atual de Cloud Computing.
+
+
+### Atualização de novembro de 2026
+
+O código evoluiu após essa baseline, incorporando dashboard com fonte ESP32 físico/BLE, mapa sincronizado a comandos de transporte e regra de reotimização com isquemia crescente durante a pausa. **O ESP32 real não envia suas leituras ao Render/Aiven**; o motor logístico online continua responsável pelo percurso simulado. Consulte o [CI mais recente](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions) e o [guia de apresentação](demo-guide.md).
