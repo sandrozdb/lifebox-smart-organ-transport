@@ -27,6 +27,8 @@ Sistema **acadêmico e demonstrativo** de apoio à decisão no transporte de ór
 | Verificação da API    | [Health check](https://lifebox-expotech.onrender.com/api/health)                                                 |
 | Relatório técnico     | [Relatório ExpoTech 2026.2](https://drive.google.com/file/d/1QynkaTLEhogxJ3Zx2oLrSgxc0kLJ3rbX/view?usp=drivesdk) |
 
+**Versão final publicada:** [LifeBox v1.1.0 — ExpoTech 2026/2](https://github.com/sandrozdb/lifebox-smart-organ-transport/releases/tag/v1.1.0) · [CI verde](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/workflows/ci.yml).
+
 ## Projeto premiado na ExpoTech 2026/2
 
 O LifeBox conquistou o **primeiro lugar na categoria Interface** da ExpoTech & Engineering 2026/2 da UniFECAF, em **28 de novembro de 2026**. A demonstração contou com a aplicação web e a montagem física em uma caixa preta com tampa vermelha, **OLED, dois potenciômetros, ESP32, LEDs e buzzer**.
