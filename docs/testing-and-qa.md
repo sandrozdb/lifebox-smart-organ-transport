@@ -98,3 +98,15 @@ Na execução da CI para o commit `576a6ac751e3d7a2024bba945eaca6e606fb8b1f` de 
 
 - [Histórico de GitHub Actions](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions)
 - [CI que identificou o problema de formatação](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46047966943)
+
+## Fechamento validado — 02/12/2026
+
+A [GitHub Actions CI #46933609881](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46933609881) concluiu **SUCCESS** para o commit `f79389e6f235581baf716fbd861e75ec058e35f0` na branch `main`.
+
+- **122 testes Node:** 121 aprovados, 0 falhas e 1 integração condicional ignorada na suíte principal.
+- **Cobertura c8:** executada com sucesso na mesma CI.
+- **Playwright:** 5 testes E2E aprovados.
+- **Integração MySQL:** 1 teste dedicado aprovado após preparar o banco de CI.
+- **Docker build, sintaxe, ESLint e Prettier:** aprovados.
+
+Esta execução substitui o status temporariamente vermelho das rodadas anteriores. Os valores da CI #152 permanecem documentados acima somente como histórico. A aprovação da CI valida o código e os testes existentes; não representa certificação de hardware nem garantia clínica.
