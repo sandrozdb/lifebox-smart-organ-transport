@@ -24,12 +24,12 @@
 
 ## Fotos recomendadas para registrar no GitHub
 
-1. **caixa-frente.jpg** — painel OLED, botões de temperatura/impacto e logos.
-2. **caixa-traseira.jpg** — acabamento e alimentação USB.
-3. **premiacao.jpg** — grupo no palco recebendo o certificado/cheque.
-4. **trofeu-premiacao.jpg** — registro individual segurando a premiação.
+1. **caixa-frente.jpg** — painel OLED, potenciômetros e identificação da LifeBox.
+2. **caixa-lateral.jpg** — montagem final, tampa vermelha, adesivos e alimentação USB.
+3. **premiacao-equipe.jpg** — equipe no palco recebendo o prêmio da categoria Interface.
+4. **cheque-premiacao.jpg** — registro do cheque simbólico de R$ 500,00.
 
-Ao adicionar fotos, confirme a autorização das pessoas retratadas para uso público e evite dados pessoais ou números de conta/identificação que possam estar legíveis.
+Os nomes acima correspondem ao pacote de quatro imagens preparado para inclusão futura. Antes de publicar em um repositório público, confira o consentimento das pessoas retratadas e evite dados pessoais identificáveis.
 
 ## Aviso
 
