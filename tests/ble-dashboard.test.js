@@ -61,7 +61,7 @@ test("firmware BLE experimental preserva controles locais sem alterar o sketch o
     ),
   );
   const bleCss = load("public/css/ble-dashboard.css");
-  assert.match(bleCss, /grid-template-columns:\s*minmax\(0, 1\.25fr\)/);
+  assert.match(bleCss, /grid-template-columns:\s*1\.25fr/);
   assert.match(bleCss, /@media \(max-width: 560px\)/);
   assert.match(page, /id="planning-organ"/);
   assert.match(page, /id="impact-card"/);
@@ -272,7 +272,7 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
   get("planning-organ").value = "LUNG";
   await window.lifeBoxBleSetOrgan(get("planning-organ").value);
   assert.deepEqual(sent, ["HEART", "START", "LUNG"]);
-  assert.match(get("ble-organ-status").textContent, /aguardando confirmação/i);
+  assert.match(get("ble-organ-status").textContent, /Enviando Pulmão ao OLED/i);
   // Só temperatura crítica, com pulmão fora da faixa (0–4 °C).
   notify({ target: { value: view("6.2,1.40,1,1,2") } });
   assert.match(get("temperature-range-status").textContent, /Pulmão.*0–4/);
