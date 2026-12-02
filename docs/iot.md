@@ -34,7 +34,7 @@ Wi-Fi/RSSI ──────────┤
 ## Duas implementações independentes
 
 - **ESP32 virtual / Wokwi:** envia dados por HTTPS ao Render/Aiven e recebe `digitalSignal`; é a fonte do modo IOT no dashboard da apresentação.
-- **ESP32 físico / caixa:** executa firmware local **sem Wi-Fi**, simulando temperatura e impacto por potenciômetros; a leitura, a lógica de alarme e os atuadores funcionam somente na caixa. Não há espelhamento de dados com o sistema web.
+- **ESP32 físico / caixa:** usa firmware **BLE v2**, sem Wi-Fi, com dois potenciômetros para simular temperatura e impacto. O dashboard recebe a telemetria diretamente pelo **navegador com Web Bluetooth** e envia seleção do órgão e comandos de transporte. A lógica de alarme funciona localmente, mesmo sem conexão BLE; **nenhuma leitura física é enviada ao Render/Aiven**. O firmware offline original foi preservado.
 
 ## Sensores e dados
 
@@ -141,4 +141,21 @@ O pacote final de IoT está concluído em [`evidencias/iot`](evidencias/iot/READ
 
 ## Limite do protótipo
 
-A **integração com o backend validada é a do ESP32 virtual no Wokwi**. Separadamente existe um ESP32 físico para demonstração presencial offline, com dois potenciômetros simulando temperatura e impacto, OLED, LEDs e buzzer. **A caixa física não usa a API e não alimenta os gráficos do dashboard.** Sua montagem final está em verificação e não constitui dispositivo médico calibrado ou certificado.
+A integração de **telemetria persistida no backend** corresponde ao **ESP32 virtual no Wokwi**. O **ESP32 físico** apresenta leituras locais de temperatura e impacto por BLE no dashboard; **não transmite leituras ao banco, à API nem aos gráficos históricos**. O mapa e a isquemia são gerados pelo motor de simulação logística no servidor, e umidade/bateria/sinal são claramente identificados como **SIMULADO**. A caixa física foi demonstrada na ExpoTech & Engineering 2026/2; não é equipamento médico calibrado ou certificado.
+
+## Fluxo local da caixa física — Web Bluetooth BLE
+
+```text
+ESP32 físico (GPIO34 temperatura / GPIO35 impacto)
+            ↕ BLE (notify + write)
+Chrome ou Edge no notebook ↔ Dashboard LifeBox
+                                  │
+                                  └── Comandos de rota → Render / motor de PO
+                                      (mapa e isquemia simulados)
+```
+
+O navegador recebe `temperatura,impacto,ativo,indiceOrgao,versao` do firmware BLE v2 e envia `START`, `PAUSE` e códigos dos seis órgãos. **Essas leituras não passam pela API nem são persistidas no banco.** O dashboard só mostra a fonte ESP32 físico conectada após confirmação por Bluetooth. O Wokwi continua separado, com sensores virtuais integrados à nuvem via HTTPS.
+
+Durante a reotimização logística, o **mapa congela**, a **isquemia simulada continua aumentando**, e a **caixa física permanece ativa** e monitorando temperatura/impacto. Não existe GPS real na caixa, sensor clínico de temperatura ou acelerômetro físico calibrado.
+
+Para os procedimentos atuais, consulte o [manual BLE](../bluetooth-test/README.md) e o [guia da apresentação](demo-guide.md).
