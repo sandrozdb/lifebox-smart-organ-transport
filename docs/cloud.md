@@ -106,7 +106,6 @@ O pacote final está concluído em [`evidencias/cloud`](evidencias/cloud/README.
 
 Esses itens são hardening para um cenário além da demonstração acadêmica e não impedem a conclusão da etapa atual de Cloud Computing.
 
-
 ### Atualização de novembro de 2026
 
 O código evoluiu após essa baseline, incorporando dashboard com fonte ESP32 físico/BLE, mapa sincronizado a comandos de transporte e regra de reotimização com isquemia crescente durante a pausa. **O ESP32 real não envia suas leituras ao Render/Aiven**; o motor logístico online continua responsável pelo percurso simulado. Consulte o [CI mais recente](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions) e o [guia de apresentação](demo-guide.md).

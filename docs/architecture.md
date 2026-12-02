@@ -161,7 +161,6 @@ Contrato implícito: `plan({ origin, destination, locationProvider, conditions }
 - o serviço é uma demonstração acadêmica pública sem autenticação completa e não deve receber dados clínicos, pessoais ou operacionais sensíveis;
 - restrição de rede do banco, usuário de menor privilégio, rotação de credenciais, backup avançado e observabilidade são melhorias de hardening futuras.
 
-
 ## Camada BLE local (caixa física)
 
 ```text

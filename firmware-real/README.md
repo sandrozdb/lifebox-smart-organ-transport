@@ -4,7 +4,7 @@
 
 Esta pasta reúne o firmware **offline original** do ESP32 real, preservado como alternativa de recuperação. A apresentação atual usa BLE v2 no diretório [`../bluetooth-test/`](../bluetooth-test/README.md). O Wokwi segue disponível em [`../firmware/`](../firmware/README.md).
 
- > **Limitação deste sketch offline:** ele **não usa BLE nem Wi-Fi**, e não envia dados ao dashboard/Render/Aiven. A **versão BLE atual** conecta-se localmente ao navegador, sem enviar leituras ao servidor. Os dois potenciômetros **simulam** temperatura e impacto: não existem sensores calibrados de temperatura ou aceleração na montagem. O projeto não é equipamento médico.
+> **Limitação deste sketch offline:** ele **não usa BLE nem Wi-Fi**, e não envia dados ao dashboard/Render/Aiven. A **versão BLE atual** conecta-se localmente ao navegador, sem enviar leituras ao servidor. Os dois potenciômetros **simulam** temperatura e impacto: não existem sensores calibrados de temperatura ou aceleração na montagem. O projeto não é equipamento médico.
 
 ## O que aparece no OLED (128 × 64)
 

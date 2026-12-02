@@ -82,7 +82,6 @@ As capturas antigas permanecem como baseline histórica. Os pacotes finais de [`
 
 Detalhes complementares: [`iot.md`](iot.md), [`cloud.md`](cloud.md), [`ci-cd.md`](ci-cd.md) e [`deployment-checklist.md`](deployment-checklist.md).
 
-
 ## Evolução pós-baseline — BLE e reotimização
 
 Os testes adicionados depois da baseline histórica incluem:

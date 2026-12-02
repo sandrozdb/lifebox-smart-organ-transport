@@ -26,12 +26,12 @@ Verificar se o **ESP32 Dev Module** consegue transmitir **temperatura e impacto 
 
 **Limite:** os dados ficam **apenas no navegador**, sem envio ao Render, MySQL ou dashboard principal. Se o BLE funcionar, a integração poderá ser planejada numa etapa posterior. Ao encerrar o teste, regrave `firmware-real/sketch.ino` na placa para restaurar OLED, LEDs, buzzer e funcionamento offline.
 
-
 ## Firmware completo + Bluetooth integrado ao dashboard
 
 O firmware de teste inicial acima continua disponível em `bluetooth-test/bluetooth-test.ino`. Para o teste completo, agora com seleção remota de órgão, use **[`lifebox-ble-full/lifebox-ble-full.ino`](lifebox-ble-full/lifebox-ble-full.ino)**.
 
 Esse novo sketch parte da **versão offline testada** e mantém:
+
 - OLED e a tela de abertura, seis órgãos selecionáveis pelo dashboard, temperatura, impacto, faixa térmica por órgão e acento de CENÁRIO.
 - Potenciômetros no GPIO34 e GPIO35, ambos aumentando no sentido usado na montagem.
 - LED verde GPIO25 e vermelho GPIO26, buzzer passivo 2 kHz no GPIO27 (sem reiniciar PWM a cada loop).
@@ -59,36 +59,34 @@ Esse novo sketch parte da **versão offline testada** e mantém:
 
 Abra [`../firmware-real/sketch.ino`](../firmware-real/sketch.ino) e envie novamente pela Arduino IDE. Esse arquivo **não foi alterado** por esta experiência.
 
-
 ### Faixas térmicas usadas pela caixa experimental
 
 Os valores abaixo reproduzem o módulo `src/config/organProfiles.js`. São faixas do **modelo acadêmico**, não parâmetros validados para transporte clínico.
 
-| Órgão | Código BLE | Faixa simulada |
-| --- | --- | --- |
-| Coração | HEART | 4–8 °C |
-| Pulmão | LUNG | 0–4 °C |
-| Rim | KIDNEY | 0–4 °C |
-| Fígado | LIVER | 0–4 °C |
-| Pâncreas | PANCREAS | 0–4 °C |
-| Intestino | INTESTINE | 0–4 °C |
+| Órgão     | Código BLE | Faixa simulada |
+| --------- | ---------- | -------------- |
+| Coração   | HEART      | 4–8 °C         |
+| Pulmão    | LUNG       | 0–4 °C         |
+| Rim       | KIDNEY     | 0–4 °C         |
+| Fígado    | LIVER      | 0–4 °C         |
+| Pâncreas  | PANCREAS   | 0–4 °C         |
+| Intestino | INTESTINE  | 0–4 °C         |
 
 **Regra experimental dos atuadores (firmware BLE v2):** `TRANSPORTE_ATIVO AND (TEMPERATURA_CRITICA OR IMPACTO_CRITICO)`, sendo `TEMPERATURA_CRITICA = temperatura < minimoOrgao OR temperatura > maximoOrgao` e `IMPACTO_CRITICO = impacto >= 3.5 g`. Os limites de temperatura são inclusivos; 3,5 g já é impacto crítico no modelo demonstrativo. LED verde indica transporte ativo e sem alerta, LED vermelho e buzzer indicam alerta; quando o BOOT pausa o transporte, ambos ficam desligados. A caixa processa essa regra localmente, mesmo se o notebook desconectar.
 
-| Transporte ativo | Temperatura crítica | Impacto crítico | LED vermelho / Buzzer |
-| --- | --- | --- | --- |
-| Não | Qualquer | Qualquer | Desligados |
-| Sim | Não | Não | Desligados (LED verde ligado) |
-| Sim | Sim | Não | Ligados |
-| Sim | Não | Sim | Ligados |
-| Sim | Sim | Sim | Ligados |
+| Transporte ativo | Temperatura crítica | Impacto crítico | LED vermelho / Buzzer         |
+| ---------------- | ------------------- | --------------- | ----------------------------- |
+| Não              | Qualquer            | Qualquer        | Desligados                    |
+| Sim              | Não                 | Não             | Desligados (LED verde ligado) |
+| Sim              | Sim                 | Não             | Ligados                       |
+| Sim              | Não                 | Sim             | Ligados                       |
+| Sim              | Sim                 | Sim             | Ligados                       |
 
 **Atenção ao diagnóstico:** se o dashboard mostra impacto crítico mas a caixa não apita, confira o sketch efetivamente gravado. Alterar o GitHub não atualiza automaticamente a memória flash do ESP32. Firmware anterior podia iniciar ATIVO e acionar apenas por temperatura. Regrave `bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino` na Arduino IDE e confirme no Serial a inicialização `LIFEBOX FISICA BLE PRONTA`. No BLE v2, a caixa inicia PAUSADA; não confunda o status logístico da aplicação online com o bit local do ESP32.
 
 A escolha de órgão no **Planejamento Inteligente** é a fonte única da seleção. Quando BLE está ativo, a alteração é encaminhada ao OLED sem mudar o perfil da API/Wokwi, mesmo durante uma demonstração logística. Não existe um seletor de órgão BLE separado: primeiro escolha **ESP32 FÍSICO** em **FONTE**, depois use o botão **Conectar ESP32 físico** que aparecerá no planejamento.
 
 **Validação presencial concluída no escopo acadêmico:** firmware BLE, OLED, seleção de órgãos, potenciômetros, atuadores e dashboard foram utilizados na ExpoTech 2026/2. Isso não substitui ensaio de confiabilidade de longo prazo, segurança elétrica, sensores clínicos ou certificação médica.
-
 
 ### Diagnóstico no Monitor Serial (115200 baud)
 
@@ -105,7 +103,6 @@ BLEv2 ATIVO=0 TEMP=6.0 TEMP_CRIT=0 IMPACTO=4.20 IMPACTO_CRIT=1 ALARME=0
 - Se não aparecer a identificação `BLEv2`, o sketch novo ainda não foi gravado/rodado corretamente.
 
 Na fonte **ESP32 FÍSICO**, os mesmos botões **INICIAR TRANSPORTE**, **PAUSAR TRANSPORTE** e **Reiniciar** são usados nas três fontes. No modo físico, comandam **tanto o ESP32 via BLE quanto a simulação logística da API que movimenta o mapa**. Eles são habilitados apenas quando a telemetria confirma firmware v2. A seleção de órgão continua sendo feita no planejamento. O estado também pode mudar via BOOT (segurar 2 s), e o dashboard espelha essa mudança pela telemetria.
-
 
 ### Reotimização: só o mapa pausa
 

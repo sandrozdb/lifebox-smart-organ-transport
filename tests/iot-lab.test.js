@@ -35,7 +35,10 @@ test("physical ESP32 firmware keeps both potentiometers on ADC1", () => {
   assert.match(sketch, /buzzerLigado = false/);
   assert.match(sketch, /alerta && !buzzerLigado/);
   assert.match(sketch, /!alerta && buzzerLigado/);
-  assert.doesNotMatch(sketch, /ledcWriteTone\(PIN_BUZZER, alerta \? 2000 : 0\)/);
+  assert.doesNotMatch(
+    sketch,
+    /ledcWriteTone\(PIN_BUZZER, alerta \? 2000 : 0\)/,
+  );
   assert.match(sketch, /display\.setCursor\(0, 57\)/);
   assert.match(sketch, /acentoAgudo\(18, 55\)/);
 });
@@ -49,7 +52,6 @@ test("virtual Wokwi firmware remains separate from the offline physical demo", (
   assert.doesNotMatch(physical, /WiFi\.begin\(/);
   assert.doesNotMatch(physical, /HTTPClient\.begin\(/);
 });
-
 
 test("IoT presentation warnings use live temperature and impact signals", () => {
   const dashboard = load("public/js/dashboard.js");

@@ -26,11 +26,11 @@
 
 ## O que é físico e o que é simulado
 
-| Fonte | Telemetria | Trajeto |
-| --- | --- | --- |
-| SIMULADOR | Gerada pelo software | Simulação logística |
-| ESP32 / WOKWI | Sensores virtuais via HTTPS ao Render/Aiven | GPS virtual/Wokwi e simulação |
-| ESP32 FÍSICO | Temperatura/impacto simulados com potenciômetros, sincronizados ao navegador via **BLE** | Posição, mapa e isquemia do **motor de simulação logística online**, sem GPS físico |
+| Fonte         | Telemetria                                                                               | Trajeto                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| SIMULADOR     | Gerada pelo software                                                                     | Simulação logística                                                                 |
+| ESP32 / WOKWI | Sensores virtuais via HTTPS ao Render/Aiven                                              | GPS virtual/Wokwi e simulação                                                       |
+| ESP32 FÍSICO  | Temperatura/impacto simulados com potenciômetros, sincronizados ao navegador via **BLE** | Posição, mapa e isquemia do **motor de simulação logística online**, sem GPS físico |
 
 No modo físico, **umidade, bateria e sinal** são mostrados como **SIMULADO**. O BLE não transmite dados ao banco ou à API; o navegador recebe as leituras localmente e envia apenas comandos de simulação logística para o servidor.
 

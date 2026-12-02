@@ -8,7 +8,11 @@ const simulation = require("../src/services/simulationService");
 const repository = require("../src/repositories");
 
 const origin = { name: "São Paulo", latitude: -23.5505, longitude: -46.6333 };
-const destination = { name: "Brasília", latitude: -15.7939, longitude: -47.8828 };
+const destination = {
+  name: "Brasília",
+  latitude: -15.7939,
+  longitude: -47.8828,
+};
 
 async function feasiblePlan() {
   return planning.calculate({
@@ -44,7 +48,9 @@ test("Mapa para na pausa, mas isquemia e margem continuam contando", async () =>
     assert.equal(later.totalProgress, before.totalProgress);
 
     const resumed = execution.resume(id);
-    assert.ok(resumed.ischemiaTotalMinutes >= later.ischemiaTotalMinutes - 0.01);
+    assert.ok(
+      resumed.ischemiaTotalMinutes >= later.ischemiaTotalMinutes - 0.01,
+    );
     assert.equal(resumed.totalProgress, before.totalProgress);
     const advanced = execution.advance(id, 5);
     assert.ok(advanced.totalProgress > before.totalProgress);
@@ -91,7 +97,9 @@ test("Reotimização segura pausa rota automaticamente, não a isquemia", async 
     );
     const before = simulation.status().logistics;
     const recommendation = await simulation.recommendReoptimization(
-      transport.id, "Trecho terrestre indisponível", conditions,
+      transport.id,
+      "Trecho terrestre indisponível",
+      conditions,
     );
     assert.ok(recommendation.recommendationId);
     assert.equal(simulation.status().running, false);
@@ -109,7 +117,8 @@ test("Reotimização segura pausa rota automaticamente, não a isquemia", async 
     assert.ok(waiting.ischemiaTotalMinutes >= before.ischemiaTotalMinutes);
 
     const applied = await simulation.applyReoptimization(
-      transport.id, recommendation.recommendationId,
+      transport.id,
+      recommendation.recommendationId,
     );
     assert.equal(applied.running, true);
     assert.equal(applied.awaitingRecommendationId, null);
@@ -126,25 +135,42 @@ test("Reotimização segura pausa rota automaticamente, não a isquemia", async 
   }
 });
 
-
 test("Frontend congela mapa na recomendação sem pausar BLE/OLED", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const root = path.resolve(__dirname, "..");
-  const dashboard = fs.readFileSync(path.join(root, "public/js/dashboard.js"), "utf8");
-  const ble = fs.readFileSync(path.join(root, "public/js/ble-dashboard.js"), "utf8");
-  const planningUi = fs.readFileSync(path.join(root, "public/js/planning.js"), "utf8");
+  const dashboard = fs.readFileSync(
+    path.join(root, "public/js/dashboard.js"),
+    "utf8",
+  );
+  const ble = fs.readFileSync(
+    path.join(root, "public/js/ble-dashboard.js"),
+    "utf8",
+  );
+  const planningUi = fs.readFileSync(
+    path.join(root, "public/js/planning.js"),
+    "utf8",
+  );
   assert.match(dashboard, /REOTIMIZAÇÃO · MAPA PAUSADO/);
   assert.match(dashboard, /window\.lifeBoxRouteAwaitingPlan = awaitingPlan/);
-  assert.match(dashboard, /if \(requested && window\.lifeBoxRouteAwaitingPlan\) continue/);
+  assert.match(
+    dashboard,
+    /if \(requested && window\.lifeBoxRouteAwaitingPlan\) continue/,
+  );
   assert.match(ble, /Mapa pausado · ESP32 ativo/);
   assert.match(planningUi, /MAPA PAUSADO · ISQUEMIA CONTINUA CONTANDO/);
   assert.match(planningUi, /render\(recommendation\.result, reason\)/);
-  assert.match(planningUi, /if \(!\(reason && window\.lifeBoxExecutionActive\)\)/);
+  assert.match(
+    planningUi,
+    /if \(!\(reason && window\.lifeBoxExecutionActive\)\)/,
+  );
   // Nada neste fluxo manda um PAUSE ao ESP32 na reotimização.
   const reoptFlow = planningUi.slice(
     planningUi.indexOf("if (reoptimize) {"),
     planningUi.indexOf("} else {", planningUi.indexOf("if (reoptimize) {")),
   );
-  assert.doesNotMatch(reoptFlow, /lifeBoxBleCommandTransport|lifeBoxBleAwaitTransport/);
+  assert.doesNotMatch(
+    reoptFlow,
+    /lifeBoxBleCommandTransport|lifeBoxBleAwaitTransport/,
+  );
 });

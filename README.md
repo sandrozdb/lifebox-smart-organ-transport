@@ -17,15 +17,15 @@ Sistema **acadêmico e demonstrativo** de apoio à decisão no transporte de ór
 
 ## Acesse o projeto
 
-| Recurso | Link |
-| --- | --- |
-| Dashboard público | [LifeBox no Render](https://lifebox-expotech.onrender.com) |
-| Repositório e código | [GitHub](https://github.com/sandrozdb/lifebox-smart-organ-transport) |
-| Simulação ESP32/Wokwi | [Circuito virtual](https://wokwi.com/projects/473749722940837889) |
-| Vídeo pitch | [Apresentação no YouTube](https://youtu.be/vHY02qPTlms) |
-| Laboratório IoT | [Demonstrações IoT](https://lifebox-expotech.onrender.com/iot-lab.html) |
-| Verificação da API | [Health check](https://lifebox-expotech.onrender.com/api/health) |
-| Relatório técnico | [Relatório ExpoTech 2026.2](https://drive.google.com/file/d/1QynkaTLEhogxJ3Zx2oLrSgxc0kLJ3rbX/view?usp=drivesdk) |
+| Recurso               | Link                                                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Dashboard público     | [LifeBox no Render](https://lifebox-expotech.onrender.com)                                                       |
+| Repositório e código  | [GitHub](https://github.com/sandrozdb/lifebox-smart-organ-transport)                                             |
+| Simulação ESP32/Wokwi | [Circuito virtual](https://wokwi.com/projects/473749722940837889)                                                |
+| Vídeo pitch           | [Apresentação no YouTube](https://youtu.be/vHY02qPTlms)                                                          |
+| Laboratório IoT       | [Demonstrações IoT](https://lifebox-expotech.onrender.com/iot-lab.html)                                          |
+| Verificação da API    | [Health check](https://lifebox-expotech.onrender.com/api/health)                                                 |
+| Relatório técnico     | [Relatório ExpoTech 2026.2](https://drive.google.com/file/d/1QynkaTLEhogxJ3Zx2oLrSgxc0kLJ3rbX/view?usp=drivesdk) |
 
 ## Projeto premiado na ExpoTech 2026/2
 
@@ -37,17 +37,17 @@ As fotos da premiação e da montagem final foram registradas durante a apresent
 
 ![Dashboard do projeto](docs/evidencias/dashboard/01-dashboard-normal.png)
 
-*Captura do dashboard acadêmico; consulte as demais evidências para o planejamento, alertas, mapa e reotimização.*
+_Captura do dashboard acadêmico; consulte as demais evidências para o planejamento, alertas, mapa e reotimização._
 
 ## Três fontes de demonstração
 
 O seletor **FONTE** do dashboard apresenta três opções com os mesmos controles **Iniciar transporte / Pausar transporte / Reiniciar**:
 
-| Fonte | Dados de temperatura / impacto | Integração |
-| --- | --- | --- |
-| **SIMULADOR** | Gerados pelo backend (DEMO) | Atualiza dashboard, gráficos, alertas, mapa e execução simulada |
-| **ESP32 / WOKWI** | Sensores **virtuais** (DHT22/MPU6050 etc.) | ESP32 Wokwi → HTTPS → Render/Express → Aiven MySQL |
-| **ESP32 FÍSICO** | **Potenciômetros** de uma caixa física conectada por **BLE** ao navegador | ESP32 real ↔ navegador/dashboard; sem Wi-Fi ou envio das leituras BLE ao servidor |
+| Fonte             | Dados de temperatura / impacto                                            | Integração                                                                        |
+| ----------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| **SIMULADOR**     | Gerados pelo backend (DEMO)                                               | Atualiza dashboard, gráficos, alertas, mapa e execução simulada                   |
+| **ESP32 / WOKWI** | Sensores **virtuais** (DHT22/MPU6050 etc.)                                | ESP32 Wokwi → HTTPS → Render/Express → Aiven MySQL                                |
+| **ESP32 FÍSICO**  | **Potenciômetros** de uma caixa física conectada por **BLE** ao navegador | ESP32 real ↔ navegador/dashboard; sem Wi-Fi ou envio das leituras BLE ao servidor |
 
 **Importante no modo físico:**
 
@@ -115,20 +115,20 @@ O CI da branch `main` executa essas verificações e também integração MySQL 
 
 ## Documentação
 
-| Tema | Referência |
-| --- | --- |
-| **Demonstração premiada** | [Guia atualizado](docs/demo-guide.md) |
-| **Firmware BLE da caixa** | [Manual BLE](bluetooth-test/README.md) |
-| **Hardware e conexões** | [Hardware](docs/hardware.md) |
-| **Arquitetura** | [C4, design patterns e decisões](docs/architecture.md) |
-| **IoT/Wokwi** | [Fluxo virtual e BLE](docs/iot.md) |
-| **Pesquisa Operacional** | [Otimização](docs/operations-research.md) |
-| **Física** | [Modelo didático](docs/physics.md) |
-| **Cloud/Deploy** | [Infraestrutura](docs/cloud.md) |
-| **Banco de dados** | [Persistência](docs/database.md) |
-| **QA** | [Testes e CI](docs/testing-and-qa.md) |
-| **Evidências visuais** | [Pacote de evidências](docs/evidencias/README.md) |
-| **Relatório dos marcos** | [Histórico e entregas](docs/ci-cd.md) |
+| Tema                      | Referência                                             |
+| ------------------------- | ------------------------------------------------------ |
+| **Demonstração premiada** | [Guia atualizado](docs/demo-guide.md)                  |
+| **Firmware BLE da caixa** | [Manual BLE](bluetooth-test/README.md)                 |
+| **Hardware e conexões**   | [Hardware](docs/hardware.md)                           |
+| **Arquitetura**           | [C4, design patterns e decisões](docs/architecture.md) |
+| **IoT/Wokwi**             | [Fluxo virtual e BLE](docs/iot.md)                     |
+| **Pesquisa Operacional**  | [Otimização](docs/operations-research.md)              |
+| **Física**                | [Modelo didático](docs/physics.md)                     |
+| **Cloud/Deploy**          | [Infraestrutura](docs/cloud.md)                        |
+| **Banco de dados**        | [Persistência](docs/database.md)                       |
+| **QA**                    | [Testes e CI](docs/testing-and-qa.md)                  |
+| **Evidências visuais**    | [Pacote de evidências](docs/evidencias/README.md)      |
+| **Relatório dos marcos**  | [Histórico e entregas](docs/ci-cd.md)                  |
 
 ## Organização dos arquivos
 

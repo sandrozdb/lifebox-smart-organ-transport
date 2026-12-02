@@ -158,10 +158,11 @@ function snapshot(state) {
   const traveledPath = appendPath([...historicalPath], currentPath);
   // Na reotimizacao ou pausa, o mapa permanece imovel, mas a isquemia
   // continua aumentando em tempo simulado, sem depender do movimento.
-  const waitingSeconds = state.pausedAtMs === null || state.pausedAtMs === undefined
-    ? 0
-    : Math.max(0, Date.now() - state.pausedAtMs) / 1000 *
-      config.simulationTimeScale;
+  const waitingSeconds =
+    state.pausedAtMs === null || state.pausedAtMs === undefined
+      ? 0
+      : (Math.max(0, Date.now() - state.pausedAtMs) / 1000) *
+        config.simulationTimeScale;
   const elapsedMinutes = (state.simulationElapsedSeconds + waitingSeconds) / 60;
   return JSON.parse(
     JSON.stringify({

@@ -304,8 +304,10 @@ function initMap(tracking) {
 function trackingFromBleLogistics(tracking, logistics) {
   if (!logistics || !Number.isFinite(Number(logistics.totalProgress)))
     return tracking;
-  const progressPercent = Math.min(100,
-    Math.max(0, Number(logistics.totalProgress) * 100));
+  const progressPercent = Math.min(
+    100,
+    Math.max(0, Number(logistics.totalProgress) * 100),
+  );
   return {
     ...tracking,
     ...logistics,
@@ -318,7 +320,8 @@ function trackingFromBleLogistics(tracking, logistics) {
     currentSegment: logistics.currentSegment || null,
     segmentIndex: Number(logistics.currentSegmentIndex) || 0,
     totalSegments: logistics.segments?.length || 0,
-    routeName: logistics.planName || tracking.routeName || "Rota ótima simulada",
+    routeName:
+      logistics.planName || tracking.routeName || "Rota ótima simulada",
     traveledKm: Number(logistics.traveledKm) || 0,
     remainingKm: Number(logistics.remainingKm) || 0,
   };
@@ -715,19 +718,22 @@ async function refresh() {
       simulation.logistics?.organProfile ||
       iot.organ ||
       window.lifeBoxActiveProfile;
-    if (!window.lifeBoxBleIsSelected?.()) updateMetrics(activeReading, transport, activeOrgan);
+    if (!window.lifeBoxBleIsSelected?.())
+      updateMetrics(activeReading, transport, activeOrgan);
     // No BLE, posicao e progresso SEMPRE sao do plano simulado,
     // mesmo que a tabela de telemetria nao tenha GPS fisico.
-    const bleTracking = window.lifeBoxBleIsSelected?.() && simulation.logistics
-      ? trackingFromBleLogistics(tracking, simulation.logistics)
-      : null;
+    const bleTracking =
+      window.lifeBoxBleIsSelected?.() && simulation.logistics
+        ? trackingFromBleLogistics(tracking, simulation.logistics)
+        : null;
     updateTracking(bleTracking || window.lifeBoxExecutionTracking || tracking);
     const mapMode = $("#map-mode");
     if (mapMode) {
       mapMode.textContent = simulation.awaitingRecommendationId
         ? "REOTIMIZAÇÃO · MAPA PAUSADO"
         : window.lifeBoxBleIsSelected?.()
-          ? "PERCURSO SIMULADO · ESP32 FÍSICO" : "PLANEJAMENTO";
+          ? "PERCURSO SIMULADO · ESP32 FÍSICO"
+          : "PLANEJAMENTO";
     }
     if (simulation.awaitingRecommendationId) {
       $("#progress-label").textContent += " · AGUARDANDO NOVA ROTA";
@@ -759,8 +765,12 @@ let bleRouteSyncBusy = false;
 let bleRouteRequestedState = null;
 
 async function bleRouteApiAction(action) {
-  const apiAction = action === "start"
-    ? (window.lifeBoxCanResume ? "resume" : "start") : action;
+  const apiAction =
+    action === "start"
+      ? window.lifeBoxCanResume
+        ? "resume"
+        : "start"
+      : action;
   if (apiAction === "start" && !window.lifeBoxCurrentPlan)
     throw new Error("Calcule o plano ótimo antes de iniciar o percurso.");
   const response = await api("/api/simulacao/" + apiAction, {
@@ -776,7 +786,9 @@ async function bleRouteApiAction(action) {
   });
   window.lifeBoxSimulationRunning = Boolean(response.running);
   window.lifeBoxCanResume = Boolean(
-    response.logistics && !response.running && !response.awaitingRecommendationId,
+    response.logistics &&
+    !response.running &&
+    !response.awaitingRecommendationId,
   );
   if (response.logistics) {
     window.lifeBoxExecutionTracking = response.logistics;
@@ -797,9 +809,14 @@ async function bleRoutePhysicalAction(action) {
   try {
     if (action === "start") {
       if (window.lifeBoxRouteAwaitingPlan)
-        throw new Error("Percurso pausado para reotimização. Aplique o novo plano primeiro.");
-      if (!window.lifeBoxSimulationRunning &&
-          !window.lifeBoxCanResume && !window.lifeBoxCurrentPlan)
+        throw new Error(
+          "Percurso pausado para reotimização. Aplique o novo plano primeiro.",
+        );
+      if (
+        !window.lifeBoxSimulationRunning &&
+        !window.lifeBoxCanResume &&
+        !window.lifeBoxCurrentPlan
+      )
         throw new Error("Calcule o plano ótimo antes de iniciar o percurso.");
       // Nao mova o mapa antes de receber do ESP32 a confirmacao ATIVO=1.
       try {
@@ -813,7 +830,9 @@ async function bleRoutePhysicalAction(action) {
         try {
           await window.lifeBoxBleCommandTransport("stop");
           await window.lifeBoxBleAwaitTransport(false);
-        } catch (ignored) { /* erro original e repassado */ }
+        } catch (ignored) {
+          /* erro original e repassado */
+        }
         throw error;
       }
       $("#action-feedback").textContent =
@@ -895,7 +914,8 @@ document.addEventListener("click", async (event) => {
       await bleRoutePhysicalAction(action);
     } catch (error) {
       $("#action-feedback").textContent =
-        "Não foi possível sincronizar o transporte e o percurso: " + error.message;
+        "Não foi possível sincronizar o transporte e o percurso: " +
+        error.message;
     }
     window.lifeBoxBleApply?.();
     return;
@@ -924,9 +944,10 @@ document.addEventListener("click", async (event) => {
             rotaId: "LOGISTICS_PLAN",
             plan: window.lifeBoxCurrentPlan,
             result: window.lifeBoxPlanningResult,
-            mode: $("#iot-mode").value === "BLE"
-              ? (window.lifeBoxServerIotMode || "IOT")
-              : $("#iot-mode").value,
+            mode:
+              $("#iot-mode").value === "BLE"
+                ? window.lifeBoxServerIotMode || "IOT"
+                : $("#iot-mode").value,
           }),
         },
       );

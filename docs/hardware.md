@@ -92,15 +92,15 @@ Ambos os protótipos são acadêmicos e não constituem dispositivos médicos ca
 
 A caixa final da ExpoTech & Engineering 2026/2 é de isopor envelopado de preto, tampa vermelha e adesivos LifeBox. O painel frontal mostra **OLED SSD1306** e potenciômetros identificados **TEMPERATURA** e **IMPACTO**. O ESP32, LED verde, LED vermelho e buzzer ficam no interior; a tampa pode ser aberta para demonstrar os atuadores.
 
-| Componente | Pino do ESP32 físico | Função |
-| --- | --- | --- |
-| Potenciômetro B10K | GPIO34 | Temperatura **simulada**, de −2 a 14 °C |
-| Potenciômetro B10K | GPIO35 | Impacto **simulado**, de 0 a 6 g |
-| OLED SSD1306 I²C | GPIO21 SDA / GPIO22 SCL | Órgão, faixa e estado |
-| LED verde | GPIO25 + resistor | Condição normal com transporte ativo |
-| LED vermelho | GPIO26 + resistor | Alarme com transporte ativo |
-| Buzzer passivo | GPIO27 | Alarme PWM |
-| Botão BOOT | GPIO0, pressionar por 2 s | Pausar/retomar localmente |
+| Componente         | Pino do ESP32 físico      | Função                                  |
+| ------------------ | ------------------------- | --------------------------------------- |
+| Potenciômetro B10K | GPIO34                    | Temperatura **simulada**, de −2 a 14 °C |
+| Potenciômetro B10K | GPIO35                    | Impacto **simulado**, de 0 a 6 g        |
+| OLED SSD1306 I²C   | GPIO21 SDA / GPIO22 SCL   | Órgão, faixa e estado                   |
+| LED verde          | GPIO25 + resistor         | Condição normal com transporte ativo    |
+| LED vermelho       | GPIO26 + resistor         | Alarme com transporte ativo             |
+| Buzzer passivo     | GPIO27                    | Alarme PWM                              |
+| Botão BOOT         | GPIO0, pressionar por 2 s | Pausar/retomar localmente               |
 
 **Firmware utilizado com dashboard:** [`bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino`](../bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino). O firmware em [`firmware-real/sketch.ino`](../firmware-real/sketch.ino) é **fallback offline histórico**.
 

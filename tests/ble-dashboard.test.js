@@ -4,7 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const load = (file) => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
+const load = (file) =>
+  fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 
 test("firmware BLE experimental preserva controles locais sem alterar o sketch original", () => {
   const original = load("firmware-real/sketch.ino");
@@ -13,26 +14,52 @@ test("firmware BLE experimental preserva controles locais sem alterar o sketch o
   const dashboard = load("public/js/dashboard.js");
   assert.match(original, /LIFEBOX FISICA OFFLINE PRONTA/);
   for (const token of [
-    "Wire.begin(21, 22)", "acentoAgudo(18, 55)", "ledcWriteTone(PIN_BUZZER, 2000)",
-    "BOTAO_BOOT = 0", "transmitirBLE();", "iniciarBLE();",
-    "PROPERTY_NOTIFY", "PROPERTY_WRITE", "BLE_COMMAND_UUID",
-    "aplicarPerfilPendente();", "INVERTER_TEMP = true", "INVERTER_IMPACTO = true",
+    "Wire.begin(21, 22)",
+    "acentoAgudo(18, 55)",
+    "ledcWriteTone(PIN_BUZZER, 2000)",
+    "BOTAO_BOOT = 0",
+    "transmitirBLE();",
+    "iniciarBLE();",
+    "PROPERTY_NOTIFY",
+    "PROPERTY_WRITE",
+    "BLE_COMMAND_UUID",
+    "aplicarPerfilPendente();",
+    "INVERTER_TEMP = true",
+    "INVERTER_IMPACTO = true",
     "return transporteAtivo && (temperaturaCritica() || impactoCritico());",
-    "bool transporteAtivo = false;", 'comando == "START"', 'comando == "PAUSE"',
+    "bool transporteAtivo = false;",
+    'comando == "START"',
+    'comando == "PAUSE"',
     "aplicarComandoTransportePendente();",
-  ]) assert.ok(full.includes(token), "Ausente no firmware experimental: " + token);
+  ])
+    assert.ok(
+      full.includes(token),
+      "Ausente no firmware experimental: " + token,
+    );
   assert.doesNotMatch(full, /WiFi\.begin\(/);
   assert.doesNotMatch(full, /HTTPClient/);
   assert.match(full, /temperaturaCritica\(\) \|\| impactoCritico\(\)/);
   assert.match(full, /%.1f,%.2f,%d,%u,2/);
   assert.match(page, /<option value="BLE">/);
   assert.match(page, /data-mode="BLE"/);
-  assert.match(page, /id="ble-connect-controls" class="ble-connect-controls" hidden/);
+  assert.match(
+    page,
+    /id="ble-connect-controls" class="ble-connect-controls" hidden/,
+  );
   // A isquemia nao pode ser empurrada para a linha de baixo pelo botao BLE.
-  const order = ["planning-scenario", "planning-organ", "planning-consumed",
-    "planning-calculate", "ble-connect-controls"];
+  const order = [
+    "planning-scenario",
+    "planning-organ",
+    "planning-consumed",
+    "planning-calculate",
+    "ble-connect-controls",
+  ];
   const offsets = order.map((id) => page.indexOf('id="' + id + '"'));
-  assert.ok(offsets.every((value, i) => value >= 0 && (i === 0 || value > offsets[i - 1])));
+  assert.ok(
+    offsets.every(
+      (value, i) => value >= 0 && (i === 0 || value > offsets[i - 1]),
+    ),
+  );
   const bleCss = load("public/css/ble-dashboard.css");
   assert.match(bleCss, /grid-template-columns:\s*minmax\(0, 1\.25fr\)/);
   assert.match(bleCss, /@media \(max-width: 560px\)/);
@@ -50,9 +77,18 @@ test("firmware BLE experimental preserva controles locais sem alterar o sketch o
   assert.match(dashboard, /start\.textContent = "▶ INICIAR TRANSPORTE"/);
   assert.match(dashboard, /pause\.textContent = "Ⅱ PAUSAR TRANSPORTE"/);
   const bleDashboard = load("public/js/ble-dashboard.js");
-  assert.match(bleDashboard, /startButton\.textContent = "▶ INICIAR TRANSPORTE"/);
-  assert.match(bleDashboard, /pauseButton\.textContent = "Ⅱ PAUSAR TRANSPORTE"/);
-  assert.doesNotMatch(bleDashboard, /INICIAR CAIXA FÍSICA|PAUSAR CAIXA FÍSICA|CAIXA FÍSICA EM ANDAMENTO/);
+  assert.match(
+    bleDashboard,
+    /startButton\.textContent = "▶ INICIAR TRANSPORTE"/,
+  );
+  assert.match(
+    bleDashboard,
+    /pauseButton\.textContent = "Ⅱ PAUSAR TRANSPORTE"/,
+  );
+  assert.doesNotMatch(
+    bleDashboard,
+    /INICIAR CAIXA FÍSICA|PAUSAR CAIXA FÍSICA|CAIXA FÍSICA EM ANDAMENTO/,
+  );
 
   assert.doesNotMatch(page, /id="ble-organ"/);
   assert.doesNotMatch(page, /id="ble-disconnect"/);
@@ -68,10 +104,19 @@ test("firmware BLE experimental preserva controles locais sem alterar o sketch o
   for (const profile of profiles) {
     const [minimum, maximum] = profile.preservation.referenceRangeC;
     const expression = new RegExp(
-      '\\{"' + profile.code + '",\\s*"[^"]+",\\s*' +
-      minimum.toFixed(1) + 'f,\\s*' + maximum.toFixed(1) + 'f\\}',
+      '\\{"' +
+        profile.code +
+        '",\\s*"[^"]+",\\s*' +
+        minimum.toFixed(1) +
+        "f,\\s*" +
+        maximum.toFixed(1) +
+        "f\\}",
     );
-    assert.match(full, expression, "Faixa nao corresponde ao perfil: " + profile.code);
+    assert.match(
+      full,
+      expression,
+      "Faixa nao corresponde ao perfil: " + profile.code,
+    );
   }
   new vm.Script(load("public/js/ble-dashboard.js"));
   new vm.Script(load("public/js/planning.js"));
@@ -85,8 +130,14 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
       const classes = new Set();
       const listeners = {};
       elements.set(id, {
-        id, dataset: {}, hidden: false, disabled: false, value: "",
-        textContent: "", innerHTML: "", className: "",
+        id,
+        dataset: {},
+        hidden: false,
+        disabled: false,
+        value: "",
+        textContent: "",
+        innerHTML: "",
+        className: "",
         classList: {
           add: (value) => classes.add(value),
           remove: (value) => classes.delete(value),
@@ -96,7 +147,9 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
           },
           contains: (value) => classes.has(value),
         },
-        addEventListener: (event, listener) => { listeners[event] = listener; },
+        addEventListener: (event, listener) => {
+          listeners[event] = listener;
+        },
         querySelector: () => ({ textContent: "" }),
         listeners,
       });
@@ -124,26 +177,48 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
     },
   };
   const service = {
-    getCharacteristic: async (uuid) => uuid.endsWith("3") ? commands : readings,
+    getCharacteristic: async (uuid) =>
+      uuid.endsWith("3") ? commands : readings,
   };
   const server = { getPrimaryService: async () => service };
   const device = {
     gatt: {
       connected: false,
-      connect: async function () { this.connected = true; return server; },
-      disconnect: function () { this.connected = false; },
+      connect: async function () {
+        this.connected = true;
+        return server;
+      },
+      disconnect: function () {
+        this.connected = false;
+      },
     },
     addEventListener: () => undefined,
   };
   const window = {};
   const actuators = [];
   let chooserCalls = 0;
-  const navigator = { bluetooth: { requestDevice: async () => { chooserCalls++; return device; } } };
+  const navigator = {
+    bluetooth: {
+      requestDevice: async () => {
+        chooserCalls++;
+        return device;
+      },
+    },
+  };
   vm.runInNewContext(load("public/js/ble-dashboard.js"), {
-    window, document: { getElementById: get, querySelector: get }, navigator,
-    TextDecoder, TextEncoder, Number, Boolean, String, Date,
+    window,
+    document: { getElementById: get, querySelector: get },
+    navigator,
+    TextDecoder,
+    TextEncoder,
+    Number,
+    Boolean,
+    String,
+    Date,
     renderActuators: (signal) => actuators.push(signal),
-    setInterval: () => undefined, setTimeout, clearTimeout,
+    setInterval: () => undefined,
+    setTimeout,
+    clearTimeout,
   });
 
   // Em Wokwi/Simulador: botao escondido e Bluetooth nao solicitado.
@@ -161,10 +236,16 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
   assert.equal(chooserCalls, 1);
   assert.equal(window.lifeBoxBleIsSelected(), true);
   assert.deepEqual(sent, ["HEART"]);
-  assert.match(get("ble-organ-status").textContent, /OLED sincronizado: Coração/);
+  assert.match(
+    get("ble-organ-status").textContent,
+    /OLED sincronizado: Coração/,
+  );
   assert.equal(get("temperature").textContent, "6.2");
   assert.equal(get("sim-status").textContent, "Pausado");
-  assert.equal(get('[data-action="start"]').textContent, "▶ INICIAR TRANSPORTE");
+  assert.equal(
+    get('[data-action="start"]').textContent,
+    "▶ INICIAR TRANSPORTE",
+  );
   assert.equal(get('[data-action="stop"]').textContent, "Ⅱ PAUSAR TRANSPORTE");
   assert.equal(get('[data-action="start"]').disabled, false);
   assert.equal(get('[data-action="stop"]').disabled, true);
@@ -196,7 +277,10 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
   notify({ target: { value: view("6.2,1.40,1,1,2") } });
   assert.match(get("temperature-range-status").textContent, /Pulmão.*0–4/);
   assert.equal(get("alert-count").textContent, "1");
-  assert.match(get("presentation-alert-title").textContent, /TEMPERATURA CRÍTICA/);
+  assert.match(
+    get("presentation-alert-title").textContent,
+    /TEMPERATURA CRÍTICA/,
+  );
   assert.equal(actuators.at(-1).alertOutput, true);
   assert.equal(actuators.at(-1).buzzerOn, true);
   assert.equal(actuators.at(-1).temperatureCritical, true);
@@ -218,7 +302,10 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
   // Duas entradas críticas = dois alertas, uma saída de acionamento.
   notify({ target: { value: view("6.2,4.20,1,1,2") } });
   assert.equal(get("alert-count").textContent, "2");
-  assert.match(get("presentation-alert-title").textContent, /TEMPERATURA E IMPACTO CRÍTICOS/);
+  assert.match(
+    get("presentation-alert-title").textContent,
+    /TEMPERATURA E IMPACTO CRÍTICOS/,
+  );
   assert.equal(actuators.at(-1).alertOutput, true);
   assert.equal(actuators.at(-1).buzzerOn, true);
 
@@ -276,9 +363,17 @@ test("BLE aplica ativo AND (temperatura critica OR impacto critico), com orgao e
 
 test("ESP32 físico: iniciar movimenta rota simulada e pausar/reiniciar sincroniza ambos", async () => {
   const dashboard = load("public/js/dashboard.js");
-  const start = dashboard.indexOf("// O percurso e gerado pela simulacao logistica da API");
-  const end = dashboard.indexOf('document.addEventListener("click", async (event) => {', start);
-  assert.ok(start > 0 && end > start, "Orquestrador BLE do percurso não encontrado");
+  const start = dashboard.indexOf(
+    "// O percurso e gerado pela simulacao logistica da API",
+  );
+  const end = dashboard.indexOf(
+    'document.addEventListener("click", async (event) => {',
+    start,
+  );
+  assert.ok(
+    start > 0 && end > start,
+    "Orquestrador BLE do percurso não encontrado",
+  );
   const coordinator = dashboard.slice(start, end);
   const calls = [];
   const feedback = { textContent: "" };
@@ -288,14 +383,21 @@ test("ESP32 físico: iniciar movimenta rota simulada e pausar/reiniciar sincroni
     lifeBoxPlanningResult: { selected: { id: "rota-otima" } },
     lifeBoxCanResume: false,
     lifeBoxSimulationRunning: false,
-    lifeBoxBleCommandTransport: async (command) => { calls.push("BLE:" + command); },
-    lifeBoxBleAwaitTransport: async (active) => { calls.push("ACK:" + active); },
+    lifeBoxBleCommandTransport: async (command) => {
+      calls.push("BLE:" + command);
+    },
+    lifeBoxBleAwaitTransport: async (active) => {
+      calls.push("ACK:" + active);
+    },
   };
   let refreshes = 0;
   const context = {
-    window, transportId: 1,
+    window,
+    transportId: 1,
     $: () => feedback,
-    refresh: async () => { refreshes++; },
+    refresh: async () => {
+      refreshes++;
+    },
     api: async (url, options) => {
       calls.push("API:" + url);
       assert.equal(options.method, "POST");
@@ -309,17 +411,28 @@ test("ESP32 físico: iniciar movimenta rota simulada e pausar/reiniciar sincroni
         }
         return {
           running: true,
-          logistics: { progress: 0, current: { latitude: -23.5, longitude: -46.6 } },
+          logistics: {
+            progress: 0,
+            current: { latitude: -23.5, longitude: -46.6 },
+          },
         };
       }
-      if (action === "stop") return { running: false, logistics: { progress: 10 } };
+      if (action === "stop")
+        return { running: false, logistics: { progress: 10 } };
       if (action === "reset") return { running: false, logistics: null };
       throw new Error("Endpoint inesperado: " + url);
     },
   };
-  const run = vm.runInNewContext(coordinator + "\nbleRoutePhysicalAction;", context);
+  const run = vm.runInNewContext(
+    coordinator + "\nbleRoutePhysicalAction;",
+    context,
+  );
   await run("start");
-  assert.deepEqual(calls.slice(0, 3), ["BLE:start", "ACK:true", "API:/api/simulacao/start"]);
+  assert.deepEqual(calls.slice(0, 3), [
+    "BLE:start",
+    "ACK:true",
+    "API:/api/simulacao/start",
+  ]);
   assert.equal(window.lifeBoxSimulationRunning, true);
   assert.equal(window.lifeBoxExecutionTracking.progress, 0);
   assert.match(feedback.textContent, /Rota simulada no mapa/);
@@ -335,16 +448,28 @@ test("ESP32 físico: iniciar movimenta rota simulada e pausar/reiniciar sincroni
   assert.ok(calls.includes("API:/api/simulacao/resume"));
 
   await run("stop");
-  assert.deepEqual(calls.slice(-3), ["BLE:stop", "ACK:false", "API:/api/simulacao/stop"]);
+  assert.deepEqual(calls.slice(-3), [
+    "BLE:stop",
+    "ACK:false",
+    "API:/api/simulacao/stop",
+  ]);
   assert.equal(window.lifeBoxSimulationRunning, false);
   assert.equal(window.lifeBoxCanResume, true);
 
   await run("start");
-  assert.deepEqual(calls.slice(-3), ["BLE:start", "ACK:true", "API:/api/simulacao/resume"]);
+  assert.deepEqual(calls.slice(-3), [
+    "BLE:start",
+    "ACK:true",
+    "API:/api/simulacao/resume",
+  ]);
   assert.equal(window.lifeBoxSimulationRunning, true);
 
   await run("reset");
-  assert.deepEqual(calls.slice(-3), ["BLE:reset", "ACK:false", "API:/api/simulacao/reset"]);
+  assert.deepEqual(calls.slice(-3), [
+    "BLE:reset",
+    "ACK:false",
+    "API:/api/simulacao/reset",
+  ]);
   assert.equal(window.lifeBoxExecutionTracking, null);
   assert.equal(window.lifeBoxSimulationRunning, false);
   assert.ok(refreshes >= 4);
@@ -352,8 +477,13 @@ test("ESP32 físico: iniciar movimenta rota simulada e pausar/reiniciar sincroni
 
 test("Se o ESP32 não confirmar START, mapa não pode iniciar e comando PAUSE é tentado", async () => {
   const dashboard = load("public/js/dashboard.js");
-  const start = dashboard.indexOf("// O percurso e gerado pela simulacao logistica da API");
-  const end = dashboard.indexOf('document.addEventListener("click", async (event) => {', start);
+  const start = dashboard.indexOf(
+    "// O percurso e gerado pela simulacao logistica da API",
+  );
+  const end = dashboard.indexOf(
+    'document.addEventListener("click", async (event) => {',
+    start,
+  );
   const calls = [];
   const context = {
     transportId: 1,
@@ -366,21 +496,25 @@ test("Se o ESP32 não confirmar START, mapa não pode iniciar e comando PAUSE é
         if (active) throw new Error("sem confirmacao");
       },
     },
-    api: async () => { throw new Error("API não pode iniciar sem confirmação."); },
+    api: async () => {
+      throw new Error("API não pode iniciar sem confirmação.");
+    },
     refresh: async () => undefined,
     $: () => ({ textContent: "" }),
   };
   const run = vm.runInNewContext(
-    dashboard.slice(start, end) + "\nbleRoutePhysicalAction;", context,
+    dashboard.slice(start, end) + "\nbleRoutePhysicalAction;",
+    context,
   );
   await assert.rejects(run("start"), /sem confirmacao/);
   assert.deepEqual(calls, ["start", "stop"]);
 });
 
-
 test("Mapa BLE usa progresso e posição da rota simulada, não telemetria GPS histórica", () => {
   const dashboard = load("public/js/dashboard.js");
-  const start = dashboard.indexOf("function trackingFromBleLogistics(tracking, logistics) {");
+  const start = dashboard.indexOf(
+    "function trackingFromBleLogistics(tracking, logistics) {",
+  );
   const end = dashboard.indexOf("function updateTracking(tracking) {", start);
   assert.ok(start > 0 && end > start, "Adaptador logístico BLE ausente");
   const adapt = vm.runInNewContext(
@@ -389,7 +523,8 @@ test("Mapa BLE usa progresso e posição da rota simulada, não telemetria GPS h
   const oldTracking = {
     progress: 0,
     current: { latitude: -23.6, longitude: -46.8 },
-    path: [], routeName: "Rota antiga",
+    path: [],
+    routeName: "Rota antiga",
   };
   const logistics = {
     totalProgress: 0.25,
@@ -412,8 +547,15 @@ test("Mapa BLE usa progresso e posição da rota simulada, não telemetria GPS h
   assert.equal(live.traveledKm, 30);
   assert.equal(live.remainingKm, 90);
   assert.equal(live.routeName, "Rota ótima");
-  assert.equal(oldTracking.progress, 0, "Telemetria antiga não deve ser alterada");
+  assert.equal(
+    oldTracking.progress,
+    0,
+    "Telemetria antiga não deve ser alterada",
+  );
   assert.equal(adapt(oldTracking, { totalProgress: 1 }).progress, 100);
   assert.equal(adapt(oldTracking, { totalProgress: 0 }).progress, 0);
-  assert.match(dashboard, /updateTracking\(bleTracking \|\| window\.lifeBoxExecutionTracking \|\| tracking\)/);
+  assert.match(
+    dashboard,
+    /updateTracking\(bleTracking \|\| window\.lifeBoxExecutionTracking \|\| tracking\)/,
+  );
 });
