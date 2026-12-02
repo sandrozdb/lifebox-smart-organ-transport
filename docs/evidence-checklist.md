@@ -31,7 +31,7 @@ Este checklist registra o estado final da entrega acadêmica e das evidências v
 - [x] Reotimização e troca de rota funcionando durante IOT.
 - [x] Capturas finais IoT adicionadas usando o padrão da pasta (**9/9**).
 
-## Caixa física offline — verificação de feira (independente do Wokwi)
+## Caixa física BLE — versão premiada da ExpoTech
 
 - [x] Firmware e pinagem publicados em `firmware-real/`.
 - [x] Integração com dashboard **não reivindicada** para o circuito físico.
@@ -85,7 +85,7 @@ Este checklist registra o estado final da entrega acadêmica e das evidências v
 
 **Sistema, IoT, Cloud e requisitos acadêmicos principais estão concluídos e validados.** O pacote visual final contém IoT `9/9`, Cloud `8/8` e Eletrônica/Logisim `4/4`.
 
-A referência funcional de fechamento é a `main` no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validada pela **CI #152 SUCCESS**. Atualizações posteriores de documentação podem gerar novas execuções de CI sem alterar essa baseline funcional.
+A referência funcional **histórica** é a `main` no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validada pela **CI #152 SUCCESS**. Atualizações posteriores **incluíram funcionalidades BLE e novos testes**, além da documentação; a CI #152 não certifica essas alterações. Veja o badge e as runs atuais.
 
 Use:
 
