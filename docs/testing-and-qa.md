@@ -6,9 +6,9 @@
 
 A suíte cobre perfis de órgãos e preservação, PO, contrato das Strategies, rotas terrestres, helicóptero, planos multimodais e avião, segmentos e mapa, tempo/isquemia, alertas, atuadores digitais, Física, reotimização protegida contra adulteração/replay, resumo isolado por execução, API, IoT e repositórios em memória/MySQL.
 
-## Baseline funcional final — CI #152
+## Baseline funcional histórica — CI #152 (09/09/2026)
 
-A baseline funcional de fechamento está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. Alterações posteriores exclusivamente documentais não mudam essa referência funcional.
+A baseline acadêmica original está no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026. **Ela é histórica**: o repositório recebeu **alterações funcionais** após setembro, incluindo BLE, mapa sincronizado com ESP32 físico, reotimização com isquemia crescente e novos testes. Esses recursos precisam da validação da CI atual.
 
 Resultados da suíte Node nessa execução:
 
@@ -52,7 +52,7 @@ O Playwright cobre cinco fluxos:
 4. reotimização com confirmação explícita;
 5. resumo final após conclusão.
 
-A auditoria manual complementa esses testes ao validar Leaflet/OpenStreetMap, Wokwi, telemetria física, gráficos, Física, logística e composição visual.
+A auditoria manual complementa esses testes ao validar Leaflet/OpenStreetMap, Wokwi, telemetria virtual, a caixa BLE física, gráficos, Física, logística e composição visual.
 
 ## Checklist manual validado
 
@@ -81,3 +81,21 @@ O endpoint `/api/qualidade` usa `src/config/qaBaseline.json` como snapshot versi
 As capturas antigas permanecem como baseline histórica. Os pacotes finais de [`evidencias/iot`](evidencias/iot/README.md) e [`evidencias/cloud`](evidencias/cloud/README.md) estão concluídos, com IoT `9/9` e Cloud `8/8`.
 
 Detalhes complementares: [`iot.md`](iot.md), [`cloud.md`](cloud.md), [`ci-cd.md`](ci-cd.md) e [`deployment-checklist.md`](deployment-checklist.md).
+
+
+## Evolução pós-baseline — BLE e reotimização
+
+Os testes adicionados depois da baseline histórica incluem:
+
+- `tests/ble-dashboard.test.js`: protocolo BLE v2, seleção do órgão, confirmação `START/PAUSE`, estado real da caixa, impacto crítico, destaque visual e sincronização da rota simulada.
+- `tests/reoptimization-clock.test.js`: pausa de mapa com **isquemia contínua**, retomada da rota e separação entre estado da caixa e estado de reotimização.
+- `tests/iot-lab.test.js` e testes associados: regressões no firmware virtual e apresentações IoT.
+
+**Importante:** testes de código e Web Bluetooth simulados não provam confiabilidade elétrica, validação clínica ou execução estável por longos períodos. A caixa foi apresentada na ExpoTech, mas não é dispositivo médico.
+
+### Execuções atuais
+
+Na execução da CI para o commit `576a6ac751e3d7a2024bba945eaca6e606fb8b1f` de 27/11/2026, **sintaxe e ESLint passaram**, mas o `npm run format:check` falhou porque 10 arquivos estavam fora do padrão Prettier. Os testes restantes **não foram executados** naquela run. A partir daqui, a CI deve ser reexecutada no código atualizado para estabelecer uma **nova baseline válida**.
+
+- [Histórico de GitHub Actions](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions)
+- [CI que identificou o problema de formatação](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46047966943)
