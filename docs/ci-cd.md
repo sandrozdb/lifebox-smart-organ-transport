@@ -15,7 +15,7 @@ O workflow em `.github/workflows/ci.yml` é executado em push e pull request. El
 
 ## Baseline funcional de fechamento
 
-A referência funcional final é o commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026.
+A baseline funcional **histórica** é o commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela **CI #152** em 09/09/2026.
 
 Nessa execução:
 
@@ -27,7 +27,7 @@ Nessa execução:
 - build Docker: aprovado;
 - resultado final do workflow: `success`.
 
-O badge do README acompanha a execução mais recente da workflow. A CI #152 permanece documentada como baseline funcional porque alterações posteriores podem ser somente de documentação e não alteram o comportamento do MVP.
+O badge do README acompanha a execução mais recente da workflow. A CI #152 permanece documentada apenas como **baseline histórica**; **alterações posteriores incluíram firmware BLE, comandos do dashboard, reotimização e novos testes**. O estado atual da CI deve ser consultado no [GitHub Actions](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions), não inferido da execução de setembro.
 
 ## CD implementado no Render
 
