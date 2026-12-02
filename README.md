@@ -1,136 +1,108 @@
 <p align="center">
-  <img src="assets/cover.svg" alt="LifeBox — monitoramento inteligente para transporte de órgãos" width="100%">
+  <img src="assets/cover.svg" alt="LifeBox — Smart Organ Transport" width="100%">
 </p>
 
-# LifeBox — Smart Organ Transport
+# LifeBox — Smart Organ Transport 🏆
 
 [![CI](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/workflows/ci.yml/badge.svg)](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](package.json)
+![Status](https://img.shields.io/badge/Projeto-ExpoTech%20campe%C3%A3o-B7192B)
 
-LifeBox é um sistema acadêmico de apoio à decisão, rastreabilidade e monitoramento IoT para transporte de órgãos. O projeto integra planejamento multimodal com Pesquisa Operacional, execução rastreável, reotimização confirmada pelo operador, telemetria simulada no ESP32 virtual do Wokwi, Física, Eletrônica Digital, MySQL gerenciado e infraestrutura em nuvem em uma única demonstração verificável.
+**🥇 1º lugar — categoria Interface, ExpoTech & Engineering 2026/2, UniFECAF (28/11/2026).**
 
-## Links principais
+Sistema **acadêmico e demonstrativo** de apoio à decisão no transporte de órgãos. Combina **Pesquisa Operacional**, monitoramento, reotimização de rotas, regras digitais de alerta, um dashboard web e uma **caixa física com ESP32 conectada por Bluetooth Low Energy (BLE)**. O projeto foi desenvolvido e apresentado em equipe; este repositório reúne a implementação e as evidências técnicas.
 
-- **Vídeo pitch (YouTube):** https://youtu.be/vHY02qPTlms
-- **Deploy público:** https://lifebox-expotech.onrender.com
-- **Health check:** https://lifebox-expotech.onrender.com/api/health
-- **Wokwi:** https://wokwi.com/projects/473749722940837889
-- **Laboratório IoT (três experiências):** https://lifebox-expotech.onrender.com/iot-lab.html
-- **Relatório técnico:** [LifeBox — Relatório Técnico — ExpoTech 2026.2](https://drive.google.com/file/d/1QynkaTLEhogxJ3Zx2oLrSgxc0kLJ3rbX/view?usp=drivesdk)
+> **Aviso:** protótipo de ensino/validação tecnológica, **não é equipamento médico certificado** e não realiza transporte, conservação ou medição clínica real de órgãos. Leituras físicas de temperatura e impacto são simuladas com potenciômetros e as faixas térmicas são didáticas.
 
-## Status da entrega
+## Acesse o projeto
 
-**MVP acadêmico digital concluído e validado de ponta a ponta.** O ESP32 **virtual no Wokwi** envia telemetria ao backend público no Render; o backend vincula cada leitura à execução ativa, persiste no Aiven for MySQL e atualiza dashboard, gráficos, Física, alertas, atuadores, reotimização e resumo final.
+| Recurso | Link |
+| --- | --- |
+| Dashboard público | [LifeBox no Render](https://lifebox-expotech.onrender.com) |
+| Repositório e código | [GitHub](https://github.com/sandrozdb/lifebox-smart-organ-transport) |
+| Simulação ESP32/Wokwi | [Circuito virtual](https://wokwi.com/projects/473749722940837889) |
+| Vídeo pitch | [Apresentação no YouTube](https://youtu.be/vHY02qPTlms) |
+| Laboratório IoT | [Demonstrações IoT](https://lifebox-expotech.onrender.com/iot-lab.html) |
+| Verificação da API | [Health check](https://lifebox-expotech.onrender.com/api/health) |
+| Relatório técnico | [Relatório ExpoTech 2026.2](https://drive.google.com/file/d/1QynkaTLEhogxJ3Zx2oLrSgxc0kLJ3rbX/view?usp=drivesdk) |
 
-**Demonstração física separada (ExpoTech):** uma caixa com ESP32 real, OLED, dois potenciômetros, LEDs e buzzer simula localmente o transporte de um **coração**. Ela **não usa Wi-Fi, não envia telemetria ao backend e não se conecta ao dashboard**. O firmware está em [`firmware-real/`](firmware-real/README.md); a montagem final está em teste físico, portanto sua validação não é atribuída aos testes automatizados da integração virtual.
+## Projeto premiado na ExpoTech 2026/2
 
-- **Backend:** Node.js 20 / Express em Docker no Render.
-- **IoT integrado:** ESP32 **virtual/Wokwi**, DHT22, MPU6050, GPS NEO-6M, OLED, LED e buzzer.
-- **Hardware físico independente:** ESP32 real, OLED, potenciômetros de temperatura/impacto, LEDs verde/vermelho e buzzer, sem rede.
-- **Banco:** Aiven for MySQL gerenciado, persistência por execução e TLS/CA.
-- **Frontend e mapa:** HTML, CSS, JavaScript, Leaflet / OpenStreetMap.
-- **Pesquisa Operacional:** planejamento multimodal, restrições e reotimização confirmada.
-- **Física:** análise dinâmica da execução com telemetria vinculada.
-- **Eletrônica:** lógica combinacional no backend/Wokwi + extensão sequencial no Logisim.
-- **Arquitetura:** C4 Context/Container, Strategy, Observer e SOLID.
-- **QA:** `node:test`, c8, Playwright, integração MySQL e build Docker.
-- **CI/CD:** GitHub Actions + Auto Deploy do Render na `main`.
-- **Cloud:** HTTPS público + Render + Aiven MySQL + segredos fora do repositório.
+O LifeBox conquistou o **primeiro lugar na categoria Interface** da ExpoTech & Engineering 2026/2 da UniFECAF, em **28 de novembro de 2026**. A demonstração contou com a aplicação web e a montagem física em uma caixa preta com tampa vermelha, **OLED, dois potenciômetros, ESP32, LEDs e buzzer**.
 
-**Pacote final de evidências:** IoT `9/9` · Cloud `8/8` · Eletrônica/Logisim `4/4`.
+As fotos da premiação e da montagem final foram registradas durante a apresentação. As capturas versionadas no repositório documentam principalmente a execução digital e a integração virtual; a documentação das evidências físicas e do reconhecimento está em [docs/evidencias/README.md](docs/evidencias/README.md).
 
-**Baseline funcional fechada:** commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validado pela GitHub Actions **CI #152** em 09/09/2026. Nessa execução: **110 testes**, **109 aprovados**, **1 skip condicional**, **0 falhas**, cobertura c8 de **88,28% linhas/instruções**, **79,08% branches** e **93,71% funções**, **5/5 E2E**, integração MySQL aprovada e build Docker aprovado. Alterações posteriores de documentação não mudam essa baseline funcional.
+### Dashboard e arquitetura em funcionamento
 
-**Links rápidos:** [IoT](docs/iot.md) · [Arquitetura](docs/architecture.md) · [Cloud](docs/cloud.md) · [Pesquisa Operacional](docs/operations-research.md) · [API](docs/api.md) · [QA](docs/testing-and-qa.md) · [Demo](docs/demo-guide.md) · [Evidências](docs/evidencias/README.md) · [Requisitos](docs/academic-requirements.md) · [Eletrônica](docs/electronics.md) · [Física](docs/physics.md)
+![Dashboard do projeto](docs/evidencias/dashboard/01-dashboard-normal.png)
 
-## Aviso acadêmico
+*Captura do dashboard acadêmico; consulte as demais evidências para o planejamento, alertas, mapa e reotimização.*
 
-Este é um projeto acadêmico e demonstrativo. A LifeBox não é um dispositivo médico certificado, não substitui protocolos clínicos, não constitui recomendação médica e não confirma a preservação de órgãos. Os parâmetros apresentados são referências acadêmicas e devem ser interpretados somente dentro desse contexto.
+## Três fontes de demonstração
 
-## Funcionalidades
+O seletor **FONTE** do dashboard apresenta três opções com os mesmos controles **Iniciar transporte / Pausar transporte / Reiniciar**:
 
-- dashboard com telemetria, mapa, gráficos, alertas, timeline, Física e resumo por execução;
-- perfis de preservação por órgão, faixa térmica de referência, isquemia e margem;
-- planos terrestres, helicóptero e multimodais com avião;
-- plano congelado durante a execução e reotimização aplicada somente após confirmação do operador;
-- telemetria IoT com temperatura, umidade, aceleração/impacto, bateria, sinal, GPS e velocidade;
-- vínculo server-side entre telemetria IoT do Wokwi e `execucao_atual_id`, sem exigir que o ESP32 virtual conheça o ID da execução;
-- Física didática: ΔT, taxa, Q, aceleração, potência, energia e autonomia;
-- lógica digital `ATIVO AND (TEMP_CRÍTICA OR IMPACTO_CRÍTICO)` com LED/buzzer;
-- circuito Logisim com D Flip-Flop como extensão sequencial acadêmica separada;
-- demonstração física local com potenciômetros simulando temperatura e impacto, OLED com **ÓRGÃO: CORAÇÃO**, faixa didática **4°C a 8°C**, cenário normal/alerta, LED e buzzer;
-- separação entre sensores IoT e condições logísticas externas;
-- API Express pública, persistência MySQL via TLS, health check, CI e Auto Deploy.
+| Fonte | Dados de temperatura / impacto | Integração |
+| --- | --- | --- |
+| **SIMULADOR** | Gerados pelo backend (DEMO) | Atualiza dashboard, gráficos, alertas, mapa e execução simulada |
+| **ESP32 / WOKWI** | Sensores **virtuais** (DHT22/MPU6050 etc.) | ESP32 Wokwi → HTTPS → Render/Express → Aiven MySQL |
+| **ESP32 FÍSICO** | **Potenciômetros** de uma caixa física conectada por **BLE** ao navegador | ESP32 real ↔ navegador/dashboard; sem Wi-Fi ou envio das leituras BLE ao servidor |
 
-## Laboratório IoT da ExpoTech
+**Importante no modo físico:**
 
-A página [Laboratório IoT](public/iot-lab.html) apresenta três experiências **distintas**: **DEMO** (telemetria gerada pelo backend), **ESP32/Wokwi** (telemetria virtual integrada ao Render/Aiven) e **protótipo físico offline** (caixa para interação presencial, com potenciômetros B10K, OLED, LED verde, LED vermelho e buzzer). A caixa física **não está conectada à API ou ao dashboard** e não mede grandezas clínicas reais. Confira [o firmware físico](firmware-real/sketch.ino) e [suas instruções](firmware-real/README.md).
+- **Temperatura, impacto, órgão selecionado, estado ativo/pausado e criticidade** são sincronizados com a caixa pelo Bluetooth. A faixa térmica selecionada no dashboard aparece no OLED.
+- O navegador requer **Chrome/Edge em ambiente compatível com Web Bluetooth**, com Bluetooth habilitado e página HTTPS. A conexão só começa após clicar em **Conectar ESP32 físico**.
+- **Umidade, bateria e sinal** são explicitamente exibidos como **SIMULADO**, não são sensores da caixa física.
+- **Percurso, posição no mapa, isquemia e planejamento** vêm do **motor de simulação logística no servidor**, não de GPS real na caixa. Os comandos Iniciar/Pausar/Reiniciar sincronizam o transporte físico BLE com a simulação do percurso.
+- **Nenhuma leitura da caixa física é persistida no Render/Aiven.** Gráficos históricos e timeline do sistema online não representam medições físicas.
+- O firmware físico BLE funcional está em [bluetooth-test/lifebox-ble-full/](bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino). O firmware **offline anterior**, preservado como fallback, está em [firmware-real/](firmware-real/README.md).
 
-## Modos de operação
-
-**Os modos abaixo se referem ao backend e ao Wokwi; o protótipo físico funciona independentemente deles.**
-
-### IOT
+### Lógica digital dos atuadores
 
 ```text
-Sensores Wokwi → ESP32 → HTTPS → Render/Express → Aiven MySQL
-                                      ↓
-                          Dashboard + regras + Física
-                                      ↓
-                           digitalSignal → ESP32
+ALARME = TRANSPORTE_ATIVO AND (TEMPERATURA_CRITICA OR IMPACTO_CRITICO)
 ```
 
-No modo **IOT**, Temperatura, Impacto, Umidade, Bateria e Sinal são provenientes do ESP32/Wokwi. As **Condições Logísticas** permanecem disponíveis ao operador porque representam eventos externos à caixa, como trânsito, atraso ou indisponibilidade de um modal.
+O **LED verde** indica funcionamento sem alerta, e **LED vermelho + buzzer** sinalizam condição crítica durante o transporte ativo. No protótipo acadêmico, impacto crítico é **≥ 3,5 g simulado**, e temperatura crítica significa sair da **faixa do órgão selecionado**. Os limites da faixa são inclusivos; o alarme fica desligado quando o transporte é pausado. Os valores demonstrativos são controlados localmente pelos potenciômetros.
 
-### DEMO
+Os **seis perfis acadêmicos** selecionáveis são coração, pulmão, rim, fígado, pâncreas e intestino, conforme [perfis e limites do modelo](bluetooth-test/README.md#faixas-térmicas-usadas-pela-caixa-experimental).
 
-No modo **DEMO**, o simulador gera a telemetria acadêmica e também permite condições logísticas. O backend continua sendo a fonte de verdade das regras e da reotimização.
+### Planejamento e reotimização
 
-## Arquitetura publicada
+O motor de **Pesquisa Operacional** calcula percursos terrestres, aéreos e multimodais com base em restrições e no tempo de isquemia. Quando ocorre uma condição logística que exige reotimização, **o mapa congela na posição corrente e aguarda um novo plano**, mas a **isquemia continua aumentando no relógio acadêmico**. No modo BLE, **a caixa continua ativa** e monitorando o estado físico. O operador aplica o novo plano para retomar o deslocamento.
 
-```text
-ESP32/Wokwi ──HTTPS──┐
-                     ↓
-Operador ──HTTPS──> Render Web Service (Node.js + Express)
-                     ↓ MySQL/TLS
-               Aiven for MySQL
-                     ↓
-       Dashboard, gráficos, Física, alertas,
-       timeline, resumo e reotimização
-```
+O tempo é **acelerado para fins didáticos**; não deve ser interpretado como um relógio clínico real.
 
-**Fora desse fluxo online:** `potenciômetros → ESP32 físico → OLED / LEDs / buzzer`, sem envio de dados nem sincronização com o dashboard.
+## Tecnologias
 
-A arquitetura C4, sequência da reotimização, Strategy, Observer, SOLID e trade-offs estão em [docs/architecture.md](docs/architecture.md). A integração ESP32/Wokwi está detalhada em [docs/iot.md](docs/iot.md) e [firmware/README.md](firmware/README.md).
+- **Backend:** Node.js 20+, Express, APIs REST, arquitetura de serviços e testes automatizados.
+- **Frontend:** HTML, CSS, JavaScript, gráficos e mapas com Leaflet/OpenStreetMap.
+- **Cloud e persistência:** Render, Docker, Aiven MySQL e TLS; segredos fora do repositório.
+- **IoT virtual:** ESP32/Wokwi com DHT22, MPU6050, GPS virtual, OLED, LEDs e buzzer; telemetria HTTPS.
+- **IoT físico:** ESP32 Dev Module, dois potenciômetros B10K, OLED SSD1306, LEDs, buzzer passivo e **Web Bluetooth (BLE)**.
+- **Otimização:** Pesquisa Operacional, planejamento multimodal e reotimização.
+- **Qualidade:** `node:test`, ESLint, Prettier, c8, Playwright, MySQL de integração e GitHub Actions.
+- **Eletrônica:** lógica combinacional e estudo sequencial complementar com D Flip-Flop no Logisim.
 
-## Disciplinas integradas
+## Como executar localmente
 
-- **Pesquisa Operacional:** plano multimodal, restrições e reotimização; evidências em planejamento, mapa e `docs/operations-research.md`.
-- **Física:** cálculos didáticos da execução atual; evidências na Análise Física e em `docs/physics.md`.
-- **Eletrônica:** lógica digital, ESP32/Wokwi e Logisim; evidências nos atuadores e em `docs/electronics.md`.
-- **Arquitetura:** C4, Strategy, Observer e SOLID; detalhes em `docs/architecture.md`.
-- **QA:** check, lint, coverage, E2E, MySQL e Docker; detalhes em `docs/testing-and-qa.md`.
-- **Cloud:** Render + Aiven + TLS + CI/CD; detalhes em `docs/cloud.md` e nas evidências Cloud.
+Requisitos: **Node.js 20+** e, para persistência, **MySQL 8** ou o repositório em memória configurado no ambiente.
 
-Veja também [requisitos acadêmicos](docs/academic-requirements.md).
-
-## Execução local
-
-Pré-requisitos: Node.js 20+ e MySQL 8 local, ou repository em memória conforme configuração de ambiente.
-
-```powershell
-npm install
-Copy-Item .env.example .env
+```bash
+npm ci
+cp .env.example .env
 npm run setup-db
 npm start
 ```
 
-Abra `http://localhost:3000`. O `.env` permanece local e não deve conter credenciais em documentação ou commits.
+No Windows/PowerShell, substitua `cp` por `Copy-Item .env.example .env`.
 
-## Testes
+Acesse `http://localhost:3000`. As variáveis de ambiente e as credenciais são documentadas em [docs/cloud-secrets.md](docs/cloud-secrets.md), sem segredos no código.
 
-```powershell
+### Testes e validação
+
+```bash
 npm run check
 npm run lint
 npm run format:check
@@ -139,52 +111,43 @@ npm run coverage
 npm run e2e
 ```
 
-A baseline funcional final está documentada em [docs/testing-and-qa.md](docs/testing-and-qa.md). O badge no topo do README sempre mostra o estado mais recente da workflow.
+O CI da branch `main` executa essas verificações e também integração MySQL e build Docker. **Os resultados do badge acima são sempre os da execução mais recente; não confunda os números de uma baseline histórica com o estado atual.** Veja [Testing and QA](docs/testing-and-qa.md) e [GitHub Actions](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions).
 
-## Render + Aiven
+## Documentação
 
-O backend público usado pelo firmware IoT está em `https://lifebox-expotech.onrender.com`, publicado como Web Service Docker no Render. O banco de produção acadêmica é um **Aiven for MySQL** gerenciado. A comunicação Render → Aiven usa TLS com validação de CA; credenciais e certificado ficam em variáveis do ambiente do provedor e não são versionados.
+| Tema | Referência |
+| --- | --- |
+| **Demonstração premiada** | [Guia atualizado](docs/demo-guide.md) |
+| **Firmware BLE da caixa** | [Manual BLE](bluetooth-test/README.md) |
+| **Hardware e conexões** | [Hardware](docs/hardware.md) |
+| **Arquitetura** | [C4, design patterns e decisões](docs/architecture.md) |
+| **IoT/Wokwi** | [Fluxo virtual e BLE](docs/iot.md) |
+| **Pesquisa Operacional** | [Otimização](docs/operations-research.md) |
+| **Física** | [Modelo didático](docs/physics.md) |
+| **Cloud/Deploy** | [Infraestrutura](docs/cloud.md) |
+| **Banco de dados** | [Persistência](docs/database.md) |
+| **QA** | [Testes e CI](docs/testing-and-qa.md) |
+| **Evidências visuais** | [Pacote de evidências](docs/evidencias/README.md) |
+| **Relatório dos marcos** | [Histórico e entregas](docs/ci-cd.md) |
 
-O banco `lifebox_db` mantém transportes, leituras, alertas, eventos de rastreabilidade e resumos por execução. A persistência após redeploy foi validada, assim como o Auto Deploy do Render a partir da branch `main`.
-
-O plano gratuito do Render pode apresentar cold start após inatividade. Backup avançado, observabilidade externa, usuário MySQL dedicado de menor privilégio e restrição de rede permanecem como hardening futuro e não bloqueiam a entrega acadêmica.
-
-Detalhes: [docs/cloud.md](docs/cloud.md), [docs/database.md](docs/database.md), [docs/ci-cd.md](docs/ci-cd.md) e [docs/deployment-checklist.md](docs/deployment-checklist.md).
-
-## Evidências
-
-O pacote final está versionado em [`docs/evidencias`](docs/evidencias/README.md):
-
-- [IoT / Wokwi — 9/9](docs/evidencias/iot/README.md)
-- [Cloud — 8/8](docs/evidencias/cloud/README.md)
-- [Eletrônica / Flip-Flop](docs/evidencias/eletronica/README.md)
-- [Checklist final](docs/evidence-checklist.md)
-
-As 20 capturas pré-cloud também permanecem preservadas como baseline histórica. A captura antiga de Cloud é explicitamente histórica e não representa o ambiente publicado atual.
-
-## Estrutura
+## Organização dos arquivos
 
 ```text
-public/      dashboard HTML, CSS e JavaScript
-src/         API, serviços, regras e persistência
-simulator/   telemetria e cenários DEMO
-database/    schema MySQL
-electronics/ circuito Logisim
-firmware/    ESP32 virtual/Wokwi, sensores e atuadores
-firmware-real/ ESP32 físico offline, controles simulados e atuadores
-docs/        documentação técnica e evidências
-tests/       testes unitários, integração e E2E
+public/             dashboard, CSS, gráficos, Web Bluetooth
+src/                API Express, serviços, planejador, banco
+bluetooth-test/     firmware BLE v2 e testes experimentais históricos
+firmware-real/      firmware físico offline preservado (fallback)
+firmware/           ESP32 virtual Wokwi / integração HTTPS
+simulator/          gerador de dados DEMO
+electronics/        circuitos acadêmicos Logisim
+database/           schema MySQL
+docs/               documentação, relatórios e evidências
+tests/              testes unitários, integração e E2E
+.github/workflows/  pipeline CI
 ```
 
-## Apresentação ExpoTech
+## Escopo e próximos passos
 
-A apresentação combina **dashboard no notebook + ESP32 virtual no Wokwi** (integração online) e, ao final, **caixa física offline** para a banca girar os controles de temperatura e impacto e observar os atuadores. O roteiro está em [`docs/demo-guide.md`](docs/demo-guide.md), com evidências locais como plano B caso a internet não esteja disponível.
+A solução foi **concluída e premiada como protótipo acadêmico**. Não é validada para transporte clínico real. Melhorias futuras incluem sensores físicos calibrados, testes de segurança e privacidade, funcionamento embarcado adequado, GPS real, hardware isolado e testes regulatórios. O modo físico atual usa **controles simulados**, e o mapa permanece **simulação logística online**.
 
-## Evoluções futuras
-
-- evoluir hardening, backups, observabilidade e controle de acesso para um cenário além da demonstração acadêmica;
-- integrar provedores externos de dados logísticos quando fizer sentido fora do contexto acadêmico.
-
-## Licença
-
-Este projeto está licenciado sob a MIT License. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
+**Licença:** MIT — [LICENSE](LICENSE).
