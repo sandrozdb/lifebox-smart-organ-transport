@@ -33,10 +33,13 @@ Este checklist registra o estado final da entrega acadêmica e das evidências v
 
 ## Caixa física BLE — versão premiada da ExpoTech
 
-- [x] Firmware e pinagem publicados em `firmware-real/`.
-- [x] Integração com dashboard **não reivindicada** para o circuito físico.
-- [ ] Confirmação final de OLED, leitura dos dois potenciômetros, LEDs e buzzer na montagem da caixa.
-- [ ] Fotos da montagem e dos cenários normal/alerta, após captura real.
+- [x] Firmware BLE v2, pinagem e instruções em [`bluetooth-test/`](../bluetooth-test/README.md).
+- [x] Integração BLE local com o navegador, seleção de órgãos e confirmação do estado ativo/pausado.
+- [x] OLED, dois potenciômetros, LEDs e buzzer apresentados em montagem física na ExpoTech.
+- [x] Acabamento da caixa (preto/vermelho) e etiquetas dos controles concluídos.
+- [x] Regra local dos atuadores testada com temperatura e impacto críticos durante transporte ativo.
+- [x] Marco do **1º lugar em Interface** documentado em [entrega-premiada.md](evidencias/entrega-premiada.md).
+- [ ] Fotos finais da montagem/premiação ainda não versionadas; arquivos originais precisam ser publicados no repositório.
 
 ## Fundamentos acadêmicos
 
@@ -51,11 +54,11 @@ Este checklist registra o estado final da entrega acadêmica e das evidências v
 
 ## Qualidade
 
-- [x] Baseline funcional no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`.
-- [x] GitHub Actions **CI #152 SUCCESS**.
-- [x] 110 testes descobertos; 109 aprovados; 0 falhas; 1 skip condicional.
-- [x] Cobertura c8: 88,28% linhas/instruções; 79,08% branches; 93,71% funções.
-- [x] 5/5 cenários E2E aprovados.
+- [x] Baseline **histórica** em setembro/2026: commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, CI #152.
+- [x] Nova CI validada em **02/12/2026** para o projeto com BLE e reotimização: [GitHub Actions](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46933785993).
+- [x] **122 testes**: 121 aprovados; 0 falhas; 1 ignorado.
+- [x] Checagens de sintaxe, ESLint, Prettier e cobertura passaram.
+- [x] Playwright E2E aprovado.
 - [x] Integração MySQL dedicada aprovada.
 - [x] Build Docker aprovado.
 - [x] Teste de vínculo IoT → execução ativa.
@@ -85,7 +88,7 @@ Este checklist registra o estado final da entrega acadêmica e das evidências v
 
 **Sistema, IoT, Cloud e requisitos acadêmicos principais estão concluídos e validados.** O pacote visual final contém IoT `9/9`, Cloud `8/8` e Eletrônica/Logisim `4/4`.
 
-A referência funcional **histórica** é a `main` no commit `1a2dbd7e85bdce0def0d02ff3b5b68257cb11fb2`, validada pela **CI #152 SUCCESS**. Atualizações posteriores **incluíram funcionalidades BLE e novos testes**, além da documentação; a CI #152 não certifica essas alterações. Veja o badge e as runs atuais.
+A baseline de 09/09/2026 (CI #152) é **histórica**. A versão ampliada BLE foi validada com **122 testes, 121 aprovados e 1 ignorado**, além de lint, formatação, E2E, integração MySQL e Docker em 02/12/2026. Veja [CI aprovada](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46933785993) e [release v1.1.0](https://github.com/sandrozdb/lifebox-smart-organ-transport/releases/tag/v1.1.0).
 
 Use:
 
