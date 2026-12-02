@@ -1,6 +1,6 @@
-# LifeBox — teste experimental por Bluetooth BLE
+# LifeBox — ESP32 físico com Bluetooth BLE (versão apresentada)
 
-**Prova de conceito separada.** O firmware de apresentação validado permanece em `firmware-real/sketch.ino`. O Wokwi e a API foram preservados; o dashboard recebeu uma fonte BLE local opcional, descrita mais abaixo.
+**Versão da apresentação premiada:** a caixa física demonstrada na ExpoTech & Engineering 2026/2 usa o sketch completo [`lifebox-ble-full/lifebox-ble-full.ino`](lifebox-ble-full/lifebox-ble-full.ino) e sincroniza dados locais com o dashboard pelo Bluetooth BLE. O sketch em [`firmware-real/sketch.ino`](../firmware-real/sketch.ino) é um **fallback offline anterior**, preservado para recuperação. O teste BLE mínimo descrito no início é histórico.
 
 ## Objetivo
 
@@ -27,7 +27,7 @@ Verificar se o **ESP32 Dev Module** consegue transmitir **temperatura e impacto 
 **Limite:** os dados ficam **apenas no navegador**, sem envio ao Render, MySQL ou dashboard principal. Se o BLE funcionar, a integração poderá ser planejada numa etapa posterior. Ao encerrar o teste, regrave `firmware-real/sketch.ino` na placa para restaurar OLED, LEDs, buzzer e funcionamento offline.
 
 
-## NOVO: firmware completo + Bluetooth, integrado ao dashboard (EXPERIMENTAL)
+## Firmware completo + Bluetooth integrado ao dashboard
 
 O firmware de teste inicial acima continua disponível em `bluetooth-test/bluetooth-test.ino`. Para o teste completo, agora com seleção remota de órgão, use **[`lifebox-ble-full/lifebox-ble-full.ino`](lifebox-ble-full/lifebox-ble-full.ino)**.
 
@@ -38,7 +38,7 @@ Esse novo sketch parte da **versão offline testada** e mantém:
 - Botão BOOT no GPIO0: 2 segundos para pausar/retomar.
 - Bluetooth BLE com o **mesmo serviço/característica** já testados anteriormente, notificações a cada 500 ms.
 
-**Novo firmware BLE v2 (necessário regravar na placa):** inicia com transporte **PAUSADO**, sem alarme. O formato agora é `temperatura,impacto,ativo,indiceOrgao,versao`, exemplo `6.2,1.40,0,0,2`. O terceiro campo indica o estado **real da caixa física**, o quarto confirma o órgão no OLED e o quinto identifica o firmware v2. O dashboard alerta quando recebe telemetria de firmware antigo, que não permite iniciar/pausar pelo navegador. A característica de comando BLE (`2d514649-4c65-426f-7820-202600000003`) recebe `START` e `PAUSE` (estado do transporte), além de HEART, LUNG, KIDNEY, LIVER, PANCREAS ou INTESTINE (órgão), com propriedade WRITE. Não usa Wi-Fi. Se ocorrer reinício com rádio BLE + OLED, volte ao sketch original e confira a alimentação; a versão ainda não foi validada na caixa completa.
+**Novo firmware BLE v2 (necessário regravar na placa):** inicia com transporte **PAUSADO**, sem alarme. O formato agora é `temperatura,impacto,ativo,indiceOrgao,versao`, exemplo `6.2,1.40,0,0,2`. O terceiro campo indica o estado **real da caixa física**, o quarto confirma o órgão no OLED e o quinto identifica o firmware v2. O dashboard alerta quando recebe telemetria de firmware antigo, que não permite iniciar/pausar pelo navegador. A característica de comando BLE (`2d514649-4c65-426f-7820-202600000003`) recebe `START` e `PAUSE` (estado do transporte), além de HEART, LUNG, KIDNEY, LIVER, PANCREAS ou INTESTINE (órgão), com propriedade WRITE. Não usa Wi-Fi. Se ocorrer reinício com rádio BLE + OLED, confira a alimentação e recorra ao sketch offline preservado caso necessário. A integração foi demonstrada na caixa física durante a ExpoTech.
 
 ### Como testar no dashboard principal
 
@@ -87,7 +87,7 @@ Os valores abaixo reproduzem o módulo `src/config/organProfiles.js`. São faixa
 
 A escolha de órgão no **Planejamento Inteligente** é a fonte única da seleção. Quando BLE está ativo, a alteração é encaminhada ao OLED sem mudar o perfil da API/Wokwi, mesmo durante uma demonstração logística. Não existe um seletor de órgão BLE separado: primeiro escolha **ESP32 FÍSICO** em **FONTE**, depois use o botão **Conectar ESP32 físico** que aparecerá no planejamento.
 
-**Teste físico pendente:** o código foi atualizado no repositório; compilação final, estabilidade do Bluetooth junto ao OLED/atuadores e troca real de órgão precisam ser confirmadas na placa. Se algum problema ocorrer, regrave o firmware offline preservado em `firmware-real/sketch.ino`.
+**Validação presencial concluída no escopo acadêmico:** firmware BLE, OLED, seleção de órgãos, potenciômetros, atuadores e dashboard foram utilizados na ExpoTech 2026/2. Isso não substitui ensaio de confiabilidade de longo prazo, segurança elétrica, sensores clínicos ou certificação médica.
 
 
 ### Diagnóstico no Monitor Serial (115200 baud)
@@ -118,3 +118,11 @@ Quando uma condição logística dispara uma **recomendação de nova rota fact�
 5. O dashboard apresenta `REOTIMIZAÇÃO · MAPA PAUSADO`. O indicador do ESP32 deixa explícito quando a **caixa física segue ativa**. Não foi adicionada tela de espera ao OLED.
 
 O tempo de isquemia para somente quando o transporte é **concluído** ou **reiniciado**. O ESP32 e o navegador não transmitem dados BLE para o backend. O mapa recebe posições geradas pelo motor de simulação logística, não GPS físico.
+
+## Marco de conclusão e premiação
+
+- **28/11/2026 — 1º lugar, categoria Interface, ExpoTech & Engineering 2026/2 — UniFECAF.**
+- Caixa final: acabamento preto, tampa vermelha, OLED externo, dois potenciômetros identificados **TEMPERATURA** e **IMPACTO**, LEDs e buzzer no interior.
+- Com Bluetooth BLE, a seleção do órgão no dashboard atualiza o OLED; temperatura, impacto, estado do transporte e alertas aparecem no navegador.
+- No modo físico, **mapa e isquemia são simulações acadêmicas**, não GPS nem relógio clínico. Durante reotimização só o mapa é pausado.
+- O firmware completo da apresentação fica na pasta **`bluetooth-test/lifebox-ble-full/`**. O diretório **`firmware-real/`** é a versão antiga sem Bluetooth, mantida como alternativa.
