@@ -1,8 +1,10 @@
+> **FALLBACK OFFLINE / HISTÓRICO.** A caixa física premiada na ExpoTech 2026/2 usa **Bluetooth BLE e sincronização com o dashboard**: [firmware atual](../bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino) e [manual BLE](../bluetooth-test/README.md). Este diretório preserva o código anterior, sem Bluetooth, para recuperação ou demonstração isolada. Não confunda com o firmware atual da apresentação.
+
 # LifeBox — protótipo físico offline (ExpoTech 2026.2)
 
-Esta pasta reúne o firmware **do ESP32 real colocado na caixa**, para demonstração presencial **independente do software online**. A integração IoT do dashboard é executada **somente no ESP32 virtual no Wokwi**, documentado em [`../firmware/`](../firmware/README.md).
+Esta pasta reúne o firmware **offline original** do ESP32 real, preservado como alternativa de recuperação. A apresentação atual usa BLE v2 no diretório [`../bluetooth-test/`](../bluetooth-test/README.md). O Wokwi segue disponível em [`../firmware/`](../firmware/README.md).
 
-> **Limite explícito:** a caixa física **não se conecta ao Wi-Fi, não acessa a API e não envia telemetria ao dashboard/Render/Aiven**. Os dois potenciômetros **simulam** temperatura e impacto: não existem sensores calibrados de temperatura ou aceleração na montagem. O projeto não é equipamento médico.
+ > **Limitação deste sketch offline:** ele **não usa BLE nem Wi-Fi**, e não envia dados ao dashboard/Render/Aiven. A **versão BLE atual** conecta-se localmente ao navegador, sem enviar leituras ao servidor. Os dois potenciômetros **simulam** temperatura e impacto: não existem sensores calibrados de temperatura ou aceleração na montagem. O projeto não é equipamento médico.
 
 ## O que aparece no OLED (128 × 64)
 
@@ -45,7 +47,7 @@ ALERTA = TRANSPORTE_ATIVO AND (TEMP_CRITICA OR IMPACTO_CRITICO)
 - **ALERTA + transporte ativo:** LED vermelho aceso, verde apagado e buzzer passivo emitindo tom contínuo de 2 kHz. O PWM só muda quando o estado do alerta muda, evitando reiniciar o tom a cada loop.
 - **Transporte pausado:** ambos os LEDs e buzzer desligados; o OLED indica `AGUARDANDO`.
 
-O transporte demonstrativo **começa ativo** ao ligar a placa. Mantenha BOOT pressionado por 2 segundos para pausar ou retomar; não segure BOOT enquanto estiver ligando o ESP32.
+**Neste firmware offline antigo**, o transporte demonstrativo **começa ativo** ao ligar a placa; o BLE v2 atual inicia pausado. Mantenha BOOT pressionado por 2 segundos para pausar ou retomar; não segure BOOT enquanto estiver ligando o ESP32.
 
 ## Como compilar
 
@@ -60,8 +62,8 @@ O transporte demonstrativo **começa ativo** ao ligar a placa. Mantenha BOOT pre
 
 ## Apresentação ao público
 
-Primeiro, demonstre o **dashboard e Wokwi conectados à nuvem**. Depois, apresente a caixa com um **coração cenográfico** e diga:
+Para demonstrar **este firmware antigo (offline)** como alternativa, apresente-o separadamente do dashboard e diga:
 
-> “Esta é a demonstração física independente da LifeBox. Aqui vocês podem girar os controles que simulam temperatura e impacto e observar a resposta do OLED, LEDs e alarme. A integração online com o dashboard foi demonstrada no Wokwi.”
+> “Este é o modo offline de recuperação. Os potenciômetros simulam temperatura e impacto e os alertas são locais. A versão principal com Bluetooth permite também visualizar as leituras no dashboard.”
 
 Não apresente o protótipo como refrigerador funcional, medidor clínico nem equipamento de transporte de órgãos pronto para uso.
