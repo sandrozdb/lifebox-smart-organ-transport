@@ -2,7 +2,7 @@
 
 **Resultado:** 1º lugar, categoria Interface, ExpoTech & Engineering 2026/2 da UniFECAF (28/11/2026).
 
-Estas notas documentam a **evolução do projeto após a release histórica `v1.0.0` de setembro de 2026**. Elas não constituem uma nova release/tarefa GitHub publicada automaticamente.
+Estas notas acompanham a **[release pública `v1.1.0`](https://github.com/sandrozdb/lifebox-smart-organ-transport/releases/tag/v1.1.0)**, que registra a evolução após a versão histórica `v1.0.0` de setembro de 2026.
 
 ## Evolução entregue
 
