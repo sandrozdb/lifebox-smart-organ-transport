@@ -199,11 +199,12 @@
           <span class="mode-tag">BANCADA</span>
         </div>
         <p>
-          O protótipo físico da ExpoTech utiliza dois potenciômetros B10K para
-          simular temperatura e impacto no transporte de um coração. OLED, LEDs
-          e buzzer respondem localmente. Esta caixa funciona offline: não usa
-          Wi-Fi nem envia dados à API ou ao dashboard. A integração online da
-          apresentação é feita pelo Wokwi.
+          O protótipo físico premiado na ExpoTech utiliza dois potenciômetros
+          B10K para simular temperatura e impacto de diferentes órgãos. O
+          firmware completo usa Bluetooth BLE para mostrar as leituras no
+          dashboard e receber a seleção do órgão. OLED, LEDs e buzzer respondem
+          localmente, mesmo sem conexão. A caixa não usa Wi-Fi e não envia
+          essas leituras à API nem ao banco de dados.
         </p>
         <div class="real-grid">
           <div class="hardware-illustration">
@@ -257,7 +258,7 @@
             </p>
           </div>
         </div>
-        <h3>Pinagem do protótipo físico offline</h3>
+        <h3>Pinagem do protótipo físico BLE</h3>
         <div class="table-scroll">
           <table>
             <thead>
@@ -310,11 +311,11 @@
         <div class="actions">
           <a
             class="action-primary"
-            href="https://github.com/sandrozdb/lifebox-smart-organ-transport/tree/main/firmware-real"
+            href="https://github.com/sandrozdb/lifebox-smart-organ-transport/tree/main/bluetooth-test/lifebox-ble-full"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver firmware do ESP32 físico
+            Ver firmware BLE do ESP32 físico
           </a>
           <a class="action-secondary" href="/">Voltar ao dashboard</a>
         </div>
