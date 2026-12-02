@@ -694,7 +694,7 @@ test("condições logísticas informam plano mantido e atualizam o mapa aplicado
   );
   assert.ok(planningUi.includes('"PLAN_UNCHANGED"'));
   assert.ok(planningUi.includes("CONDIÇÃO LOGÍSTICA CONSIDERADA"));
-  assert.ok(planningUi.includes("Novo plano aplicado. Deslocamento retomado."));
+  assert.ok(planningUi.includes("Novo plano aplicado. Deslocamento retomado; isquemia acumulada preservada."));
   assert.ok(planningUi.includes("reoptimization-comparison"));
   assert.ok(planningUi.includes("render(recommendation.result)"));
   assert.ok(planningUi.includes("lifeBoxSnapExecutionTracking"));
