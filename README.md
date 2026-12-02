@@ -115,6 +115,8 @@ O CI da branch `main` executa essas verificações e também integração MySQL 
 
 ## Documentação
 
+**Última validação do código:** [CI verde em 02/12/2026](https://github.com/sandrozdb/lifebox-smart-organ-transport/actions/runs/46933609881) — 121 testes aprovados, 1 skip condicional, 5 E2E, integração MySQL e build Docker. Consulte também as [notas da entrega premiada](docs/RELEASE_NOTES_EXPO_2026_2.md).
+
 | Tema                      | Referência                                             |
 | ------------------------- | ------------------------------------------------------ |
 | **Demonstração premiada** | [Guia atualizado](docs/demo-guide.md)                  |
