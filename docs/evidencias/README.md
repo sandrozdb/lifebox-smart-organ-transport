@@ -2,8 +2,9 @@
 
 Este diretório reúne duas camadas de evidência:
 
-1. **baseline histórica pré-cloud**, com 20 capturas reais do dashboard feitas em 29/08/2026;
-2. **pacote final IoT + Cloud**, com nove evidências IoT e oito evidências Cloud concluídas.
+1. **baseline histórica pré-cloud**, com 20 capturas do dashboard de 29/08/2026;
+2. **pacote IoT virtual + Cloud**, com nove evidências Wokwi e oito evidências Cloud;
+3. **evolução física BLE e premiação**, descritas em [entrega-premiada.md](entrega-premiada.md). As fotos finais da caixa e da premiação foram registradas na ExpoTech, mas **não estão versionadas nesta pasta**; não confundir capturas históricas com prova atual da integração Bluetooth.
 
 As imagens históricas continuam válidas para demonstrar PO, Física, Eletrônica, arquitetura, QA, rastreabilidade, alertas e reotimização. A captura antiga `20-cloud-status.png` representa propositalmente o estado anterior ao deploy e não deve ser usada como prova do ambiente atual.
 
@@ -13,7 +14,7 @@ Assista à apresentação do LifeBox, incluindo a motivação, o circuito ESP32/
 
 - **[Assistir ao vídeo pitch no YouTube](https://youtu.be/vHY02qPTlms)**
 
-## Pacote final
+## Evidências digitais históricas
 
 - [IoT / Wokwi](iot/README.md): ESP32, telemetria, gráficos, Física, logística, reotimização e resumo final — **9/9**.
 - [Cloud](cloud/README.md): Render, Aiven, health check, CI e dashboard público — **8/8**.
