@@ -17,7 +17,7 @@ const destination = {
 async function feasiblePlan() {
   return planning.calculate({
     organCode: "HEART",
-    consumedMinutes: 45,
+    consumedMinutes: 0,
     origin,
     destination,
   });
