@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-**Duas demonstrações distintas:** o ESP32 **virtual no Wokwi** integra sensores e atuadores ao backend público por HTTPS; a **caixa física com ESP32 real** demonstra localmente temperatura e impacto simulados por potenciômetros, com OLED, LEDs e buzzer, **sem Wi-Fi e sem conexão com o dashboard**. Nenhuma delas é uma caixa clínica certificada.
+**Duas implementações complementares:** o **ESP32 virtual no Wokwi** transmite telemetria via HTTPS ao Render/Aiven. A **caixa física real** possui ESP32, OLED, dois potenciômetros, LEDs e buzzer; com firmware **BLE v2**, conecta-se **localmente ao dashboard pelo Bluetooth do navegador**, sem Wi-Fi e sem enviar suas leituras ao backend. Nenhuma é dispositivo clínico certificado.
 
 Projeto Wokwi: https://wokwi.com/projects/473749722940837889
 
@@ -87,3 +87,27 @@ Faixa **didática** para coração: **4°C a 8°C**. Impacto crítico: **≥ 3,5
 **Não existe fluxo de telemetria da caixa física para o Render/Aiven ou dashboard.** Dados vistos no dashboard em modo IOT são do Wokwi.
 
 Ambos os protótipos são acadêmicos e não constituem dispositivos médicos calibrados ou certificados.
+
+## Caixa física da apresentação premiada — BLE v2
+
+A caixa final da ExpoTech & Engineering 2026/2 é de isopor envelopado de preto, tampa vermelha e adesivos LifeBox. O painel frontal mostra **OLED SSD1306** e potenciômetros identificados **TEMPERATURA** e **IMPACTO**. O ESP32, LED verde, LED vermelho e buzzer ficam no interior; a tampa pode ser aberta para demonstrar os atuadores.
+
+| Componente | Pino do ESP32 físico | Função |
+| --- | --- | --- |
+| Potenciômetro B10K | GPIO34 | Temperatura **simulada**, de −2 a 14 °C |
+| Potenciômetro B10K | GPIO35 | Impacto **simulado**, de 0 a 6 g |
+| OLED SSD1306 I²C | GPIO21 SDA / GPIO22 SCL | Órgão, faixa e estado |
+| LED verde | GPIO25 + resistor | Condição normal com transporte ativo |
+| LED vermelho | GPIO26 + resistor | Alarme com transporte ativo |
+| Buzzer passivo | GPIO27 | Alarme PWM |
+| Botão BOOT | GPIO0, pressionar por 2 s | Pausar/retomar localmente |
+
+**Firmware utilizado com dashboard:** [`bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino`](../bluetooth-test/lifebox-ble-full/lifebox-ble-full.ino). O firmware em [`firmware-real/sketch.ino`](../firmware-real/sketch.ino) é **fallback offline histórico**.
+
+O dashboard usa BLE para sincronizar temperaturas e impactos simulados, seleção de órgão, estado do transporte e alertas. O **mapa é simulado pelo motor logístico no backend** — o ESP32 físico **não mede localização GPS** e suas leituras não são enviadas para o servidor.
+
+**Regra dos atuadores:** `TRANSPORTE_ATIVO AND (TEMPERATURA_CRITICA OR IMPACTO_CRITICO)`; impacto crítico é **≥ 3,5 g simulado**, temperatura crítica significa estar fora da faixa do órgão. Durante reotimização apenas o mapa é pausado; o ESP32 permanece ativo e a isquemia simulada continua.
+
+**Cuidados elétricos:** use resistores e isolamento nas ligações; evite água/condensação junto à eletrônica, mantenha o cabo USB sem tração e desligue a fonte antes de qualquer manutenção. Os números são didáticos e não constituem medições clínicas.
+
+Veja o [manual do firmware BLE](../bluetooth-test/README.md) e o [guia da demonstração](demo-guide.md).
